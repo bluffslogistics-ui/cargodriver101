@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { BuyButton } from "@/components/BuyButton";
+import { DocumentLang } from "@/components/DocumentLang";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { getCourse } from "@/lib/content";
 import {
@@ -80,7 +81,8 @@ async function ProductBody({
     : product.audience;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12">
+    <div className="mx-auto max-w-6xl px-4 py-12" lang={spanish ? "es" : "en"}>
+      <DocumentLang lang={spanish ? "es" : "en"} />
       <p className="text-sm font-semibold uppercase tracking-[0.16em] text-orange">
         {product.hero ? "Hero course" : spanish ? "Curso a su propio ritmo" : "Self-paced course"}
       </p>

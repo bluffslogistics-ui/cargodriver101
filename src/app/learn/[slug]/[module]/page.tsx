@@ -6,6 +6,8 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { getAccessSession, sessionHasAccess } from "@/lib/access";
 import { courseLessons, findLesson, getCourse, getLessonMarkdown } from "@/lib/content";
+import { DocumentLang } from "@/components/DocumentLang";
+import { LessonA11y } from "@/components/LessonA11y";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { getProduct, parseCourseLanguage, type ProductSlug } from "@/lib/products";
 
@@ -51,7 +53,9 @@ async function LessonBody({
   const next = lessons[index + 1];
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12">
+    <div className="mx-auto max-w-3xl px-4 py-12" lang={product.languages ? lang : "en"}>
+      <DocumentLang lang={product.languages ? lang : "en"} />
+      <LessonA11y />
       <Link href={`/learn/${course.slug}${langQuery}`} className="text-sm font-semibold text-navy">
         Back to {course.title}
       </Link>
@@ -69,7 +73,22 @@ async function LessonBody({
       </p>
       <h1 className="mt-2 text-4xl font-semibold text-navy">{current.title}</h1>
       <div className="prose-course mt-6">
-        <ReactMarkdown remarkPlugins={[remarkGfm]}>{body}</ReactMarkdown>
+        <ReactMarkdown
+          remarkPlugins={[remarkGfm]}
+          components={{
+            h2: ({ children }) => <h2>{children}</h2>,
+            h3: ({ children }) => <h2>{children}</h2>,
+            h4: ({ children }) => <h3>{children}</h3>,
+            th: ({ children }) => <th scope="col">{children}</th>,
+            table: ({ children }) => (
+              <div className="table-scroll" tabIndex={0} role="region" aria-label="Table">
+                <table>{children}</table>
+              </div>
+            ),
+          }}
+        >
+          {body}
+        </ReactMarkdown>
       </div>
       <div className="mt-8 flex flex-wrap gap-4">
         {next ? (

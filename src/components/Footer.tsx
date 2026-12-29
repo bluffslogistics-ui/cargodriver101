@@ -32,6 +32,7 @@ export function Footer() {
             <Link href="/terms">Terms</Link>
             <Link href="/privacy">Privacy</Link>
             <Link href="/refund">Refund policy</Link>
+            <Link href="/accessibility">Accessibility</Link>
             <a href={`mailto:${site.email}`}>{site.email}</a>
           </div>
         </div>

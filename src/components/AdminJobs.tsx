@@ -74,7 +74,11 @@ export function AdminJobs({ jobs }: { jobs: JobListing[] }) {
 
   return (
     <div className="mt-8 space-y-8">
-      {message ? <p className="text-sm text-orange-dark">{message}</p> : null}
+      {message ? (
+        <p className="text-sm text-orange-dark" role="status" aria-live="polite">
+          {message}
+        </p>
+      ) : null}
       <ul className="space-y-3">
         {jobs.map((job) => (
           <li key={job.id} className="rounded-2xl border border-line bg-white p-5">
@@ -109,13 +113,19 @@ export function AdminJobs({ jobs }: { jobs: JobListing[] }) {
           employment_type, short_description, requirements, apply_url, source, and date_found. Pay is
           optional and is shown only when present. Listings expire 30 days after date_found.
         </p>
-        <textarea
-          name="json"
-          rows={8}
-          placeholder='[{"title":"...","company":"...","city":"...","state":"NE","employment_type":"...","short_description":"...","requirements":"...","apply_url":"https://...","source":"...","date_found":"2026-12-29"}]'
-          className="rounded-md border border-line px-3 py-2 font-mono text-sm"
-        />
-        <input name="file" type="file" accept="application/json,.json" className="text-sm" />
+        <label className="text-sm font-semibold text-navy">
+          JSON listings
+          <textarea
+            name="json"
+            rows={8}
+            placeholder='[{"title":"...","company":"...","city":"...","state":"NE","employment_type":"...","short_description":"...","requirements":"...","apply_url":"https://...","source":"...","date_found":"2026-12-29"}]'
+            className="mt-1 w-full rounded-md border border-line px-3 py-2 font-mono text-sm font-normal"
+          />
+        </label>
+        <label className="text-sm font-semibold text-navy">
+          JSON file
+          <input name="file" type="file" accept="application/json,.json" className="mt-1 block text-sm font-normal" />
+        </label>
         <button type="submit" className="min-h-12 rounded-md bg-navy px-4 text-sm font-semibold text-white">
           Import JSON
         </button>
@@ -127,27 +137,33 @@ export function AdminJobs({ jobs }: { jobs: JobListing[] }) {
           Sample listings are labeled on the public job board and are not current openings. Do not
           enter pay figures on a sample listing.
         </p>
-        <input name="company" required placeholder="Company" className="rounded-md border border-line px-3 py-2" />
-        <input name="title" required placeholder="Job title" className="rounded-md border border-line px-3 py-2" />
-        <input name="city" placeholder="City" className="rounded-md border border-line px-3 py-2" />
-        <select name="state" required className="rounded-md border border-line px-3 py-2">
-          <option value="">State</option>
-          {usStates.map((state) => (
-            <option key={state} value={state}>{state}</option>
-          ))}
-        </select>
-        <select name="jobType" required className="rounded-md border border-line px-3 py-2">
-          {jobTypes.map((type) => (
-            <option key={type.value} value={type.value}>{type.label}</option>
-          ))}
-        </select>
-        <input name="payInfo" placeholder="Pay, only if the company provided it" className="rounded-md border border-line px-3 py-2" />
-        <textarea name="description" required minLength={40} placeholder="Description" className="rounded-md border border-line px-3 py-2" />
-        <input name="applyEmail" type="email" placeholder="Applicant email" className="rounded-md border border-line px-3 py-2" />
-        <input name="applyUrl" placeholder="Apply link (https)" className="rounded-md border border-line px-3 py-2" />
-        <input name="howToApply" required placeholder="How to apply" className="rounded-md border border-line px-3 py-2" />
-        <input name="sourceUrl" placeholder="Source link (https)" className="rounded-md border border-line px-3 py-2" />
-        <input name="contactEmail" type="email" placeholder="Contact email" className="rounded-md border border-line px-3 py-2" />
+        <label className="text-sm font-semibold text-navy">Company<input name="company" required className="mt-1 w-full rounded-md border border-line px-3 py-2 font-normal" /></label>
+        <label className="text-sm font-semibold text-navy">Job title<input name="title" required className="mt-1 w-full rounded-md border border-line px-3 py-2 font-normal" /></label>
+        <label className="text-sm font-semibold text-navy">City<input name="city" className="mt-1 w-full rounded-md border border-line px-3 py-2 font-normal" /></label>
+        <label className="text-sm font-semibold text-navy">
+          State
+          <select name="state" required className="mt-1 w-full rounded-md border border-line px-3 py-2 font-normal">
+            <option value="">Choose a state</option>
+            {usStates.map((state) => (
+              <option key={state} value={state}>{state}</option>
+            ))}
+          </select>
+        </label>
+        <label className="text-sm font-semibold text-navy">
+          Job type
+          <select name="jobType" required className="mt-1 w-full rounded-md border border-line px-3 py-2 font-normal">
+            {jobTypes.map((type) => (
+              <option key={type.value} value={type.value}>{type.label}</option>
+            ))}
+          </select>
+        </label>
+        <label className="text-sm font-semibold text-navy">Pay, only if the company provided it<input name="payInfo" className="mt-1 w-full rounded-md border border-line px-3 py-2 font-normal" /></label>
+        <label className="text-sm font-semibold text-navy">Description<textarea name="description" required minLength={40} className="mt-1 w-full rounded-md border border-line px-3 py-2 font-normal" /></label>
+        <label className="text-sm font-semibold text-navy">Applicant email<input name="applyEmail" type="email" className="mt-1 w-full rounded-md border border-line px-3 py-2 font-normal" /></label>
+        <label className="text-sm font-semibold text-navy">Apply link (https)<input name="applyUrl" className="mt-1 w-full rounded-md border border-line px-3 py-2 font-normal" /></label>
+        <label className="text-sm font-semibold text-navy">How to apply<input name="howToApply" required className="mt-1 w-full rounded-md border border-line px-3 py-2 font-normal" /></label>
+        <label className="text-sm font-semibold text-navy">Source link (https)<input name="sourceUrl" className="mt-1 w-full rounded-md border border-line px-3 py-2 font-normal" /></label>
+        <label className="text-sm font-semibold text-navy">Contact email<input name="contactEmail" type="email" className="mt-1 w-full rounded-md border border-line px-3 py-2 font-normal" /></label>
         <button type="submit" className="min-h-12 rounded-md bg-orange px-4 text-sm font-semibold text-white">
           Add free listing
         </button>

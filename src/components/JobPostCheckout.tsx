@@ -61,7 +61,11 @@ export function JobPostCheckout() {
       >
         {busy ? "Opening checkout…" : "Pay $10 to post a listing"}
       </button>
-      {message ? <p className="mt-2 text-sm text-orange-dark">{message}</p> : null}
+      {message ? (
+        <p className="mt-2 text-sm text-orange-dark" role="alert">
+          {message}
+        </p>
+      ) : null}
     </div>
   );
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { DocumentLang } from "@/components/DocumentLang";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { PermanentAccessLinks } from "@/components/PermanentAccessLinks";
 import { getAccessSession, sessionHasAccess } from "@/lib/access";
@@ -50,7 +51,8 @@ async function LearnBody({
   const langQuery = product.languages ? `?lang=${lang}` : "";
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12">
+    <div className="mx-auto max-w-3xl px-4 py-12" lang={product.languages ? lang : "en"}>
+      <DocumentLang lang={product.languages ? lang : "en"} />
       <p className="text-sm font-semibold uppercase tracking-[0.16em] text-orange">Your course</p>
       <h1 className="mt-2 text-5xl font-semibold text-navy">{course.title}</h1>
       {product.languages ? <LanguageToggle basePath={`/learn/${product.slug}`} lang={lang} /> : null}

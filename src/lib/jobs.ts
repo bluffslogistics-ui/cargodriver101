@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { sql } from "./db";
 import { isJobType, usStates, type JobType } from "./job-options";
 
-export { isJobType, jobTypeLabel, jobTypes, usStates, type JobType } from "./job-options";
+export { isJobType, jobTypeLabel, jobTypes, usStateNames, usStates, type JobType } from "./job-options";
 
 export type JobListing = {
   id: string;

@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/terms",
     "/privacy",
     "/refund",
+    "/accessibility",
     "/jobs",
     "/post-a-job",
     "/access",
