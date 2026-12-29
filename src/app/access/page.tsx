@@ -1,0 +1,53 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Suspense } from "react";
+import { RestoreAccess } from "@/components/RestoreAccess";
+import { getAccessSession } from "@/lib/access";
+import { getProduct } from "@/lib/products";
+
+export const metadata: Metadata = {
+  title: "My courses",
+  description: "Open the CargoDriver101 courses you purchased.",
+  robots: { index: false, follow: false },
+};
+
+async function AccessBody() {
+  const session = await getAccessSession();
+  const owned = (session?.grants ?? [])
+    .map((slug) => getProduct(slug))
+    .filter((product) => product !== undefined);
+
+  return (
+    <div className="mx-auto max-w-3xl px-4 py-12">
+      <p className="text-sm font-semibold uppercase tracking-[0.16em] text-orange">My courses</p>
+      <h1 className="mt-2 text-5xl font-semibold text-navy">Open your purchases</h1>
+      <p className="mt-4 text-lg leading-8 text-muted">
+        Access is checked with a signed cookie after a verified checkout session. Course files stay
+        closed until that check passes.
+      </p>
+      {owned.length > 0 ? (
+        <ul className="mt-8 space-y-3">
+          {owned.map((product) => (
+            <li key={product.slug} className="rounded-2xl border border-line bg-white p-5">
+              <p className="text-xl font-semibold text-navy">{product.name}</p>
+              <Link href={`/learn/${product.slug}`} className="mt-2 inline-block font-semibold text-orange">
+                Continue
+              </Link>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="mt-6 text-muted">No purchase is open in this browser yet.</p>
+      )}
+      <RestoreAccess />
+    </div>
+  );
+}
+
+export default function AccessPage() {
+  return (
+    <Suspense fallback={<div className="mx-auto max-w-3xl px-4 py-12 text-muted">Checking access…</div>}>
+      <AccessBody />
+    </Suspense>
+  );
+}

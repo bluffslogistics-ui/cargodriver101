@@ -1,0 +1,640 @@
+{
+  "slug": "full-system",
+  "title": "CargoDriver101 Full System",
+  "summary": "The companies list, Quick Start, Pricing and Profit, plus DOT basics, finding and pitching work, cargo securement, and delivery paperwork.",
+  "modules": [
+    {
+      "slug": "module-1-understanding-work",
+      "title": "Understanding Cargo Van Work",
+      "lessons": [
+        {
+          "slug": "m1-types-of-delivery",
+          "title": "Lesson 1.1 \u2014 Types of cargo van delivery",
+          "file": "m1-types-of-delivery.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "m1-ways-to-work",
+          "title": "Lesson 1.2 \u2014 Ways to work as a driver",
+          "file": "m1-ways-to-work.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "m1-quiz-work-arrangements",
+          "title": "Quiz \u2014 Work arrangements",
+          "file": "m1-quiz-work-arrangements.md",
+          "kind": "quiz"
+        }
+      ]
+    },
+    {
+      "slug": "module-2-choosing-a-van",
+      "title": "Choosing a Van",
+      "lessons": [
+        {
+          "slug": "m2-van-sizes",
+          "title": "Lesson 2.1 \u2014 Van sizes and capacity",
+          "file": "m2-van-sizes.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "m2-buy-lease-rent",
+          "title": "Lesson 2.2 \u2014 Buying, leasing, or renting",
+          "file": "m2-buy-lease-rent.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "m2-inspect-used-van",
+          "title": "Lesson 2.3 \u2014 Inspecting a used van",
+          "file": "m2-inspect-used-van.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "m2-quiz-van-limits",
+          "title": "Quiz \u2014 Van size and weight limits",
+          "file": "m2-quiz-van-limits.md",
+          "kind": "quiz"
+        }
+      ]
+    },
+    {
+      "slug": "module-3-business-setup",
+      "title": "Setting Up Your Business",
+      "lessons": [
+        {
+          "slug": "m3-sole-prop-or-llc",
+          "title": "Lesson 3.1 \u2014 Sole proprietorship or LLC",
+          "file": "m3-sole-prop-or-llc.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "m3-ein-and-documents",
+          "title": "Lesson 3.2 \u2014 Getting an EIN and business documents",
+          "file": "m3-ein-and-documents.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "m3-separate-money",
+          "title": "Lesson 3.3 \u2014 Separating business and personal money",
+          "file": "m3-separate-money.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "m3-quiz-setup-order",
+          "title": "Quiz \u2014 Business setup order",
+          "file": "m3-quiz-setup-order.md",
+          "kind": "quiz"
+        }
+      ]
+    },
+    {
+      "slug": "module-4-insurance-basics",
+      "title": "Commercial Insurance Basics",
+      "lessons": [
+        {
+          "slug": "m4-personal-auto-limits",
+          "title": "Lesson 4.1 \u2014 Why personal auto insurance may not be enough",
+          "file": "m4-personal-auto-limits.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "m4-minimums-and-requirements",
+          "title": "Lesson 4.2 \u2014 Federal minimums and customer requirements",
+          "file": "m4-minimums-and-requirements.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "m4-compare-quotes",
+          "title": "Lesson 4.3 \u2014 Comparing quotes and getting proof of insurance",
+          "file": "m4-compare-quotes.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "m4-quiz-coverage",
+          "title": "Quiz \u2014 Which coverage applies",
+          "file": "m4-quiz-coverage.md",
+          "kind": "quiz"
+        }
+      ]
+    },
+    {
+      "slug": "module-5-startup-plan",
+      "title": "Startup Budget and 30-Day Plan",
+      "lessons": [
+        {
+          "slug": "m5-startup-budget",
+          "title": "Lesson 5.1 \u2014 Building a startup budget",
+          "file": "m5-startup-budget.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "m5-prepare-van",
+          "title": "Lesson 5.2 \u2014 Preparing the van for its first delivery",
+          "file": "m5-prepare-van.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "m5-thirty-day-checklist",
+          "title": "Lesson 5.3 \u2014 Your 30-day startup checklist",
+          "file": "m5-thirty-day-checklist.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "m5-quiz-budget",
+          "title": "Quiz \u2014 Startup budget review",
+          "file": "m5-quiz-budget.md",
+          "kind": "quiz"
+        }
+      ]
+    },
+    {
+      "slug": "dot-basics",
+      "title": "DOT Basics for Cargo Van Drivers",
+      "lessons": [
+        {
+          "slug": "usdot-number",
+          "title": "Lesson 6.1 \u2014 When you need a USDOT number",
+          "file": "usdot-number.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "interstate",
+          "title": "Lesson 6.2 \u2014 Interstate and intrastate commerce",
+          "file": "interstate.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "authority",
+          "title": "Lesson 6.3 \u2014 Operating authority and registration",
+          "file": "authority.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "driver-vehicle",
+          "title": "Lesson 6.4 \u2014 Driver, license, and vehicle requirements",
+          "file": "driver-vehicle.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "hours-of-service",
+          "title": "Lesson 6.5 \u2014 Hours of service basics",
+          "file": "hours-of-service.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "quiz-dot",
+          "title": "Quiz \u2014 Registration and hours scenarios",
+          "file": "quiz-dot.md",
+          "kind": "quiz"
+        }
+      ]
+    },
+    {
+      "slug": "module-7-cost-per-mile",
+      "title": "Your True Cost per Mile",
+      "lessons": [
+        {
+          "slug": "m7-fixed-variable",
+          "title": "Lesson 7.1 \u2014 Fixed and variable costs",
+          "file": "m7-fixed-variable.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "m7-calculate-cost",
+          "title": "Lesson 7.2 \u2014 Calculating cost per mile",
+          "file": "m7-calculate-cost.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "m7-valuing-time",
+          "title": "Lesson 7.3 \u2014 Valuing your time",
+          "file": "m7-valuing-time.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "m7-quiz-cost-per-mile",
+          "title": "Quiz \u2014 Cost per mile",
+          "file": "m7-quiz-cost-per-mile.md",
+          "kind": "quiz"
+        }
+      ]
+    },
+    {
+      "slug": "module-8-trip-costs",
+      "title": "Fuel, Deadhead, and Trip Costs",
+      "lessons": [
+        {
+          "slug": "m8-fuel-costs",
+          "title": "Lesson 8.1 \u2014 Measuring fuel costs",
+          "file": "m8-fuel-costs.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "m8-deadhead",
+          "title": "Lesson 8.2 \u2014 Counting deadhead miles",
+          "file": "m8-deadhead.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "m8-tolls-waiting",
+          "title": "Lesson 8.3 \u2014 Tolls, waiting, and other trip costs",
+          "file": "m8-tolls-waiting.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "m8-quiz-offers",
+          "title": "Quiz \u2014 Compare delivery offers",
+          "file": "m8-quiz-offers.md",
+          "kind": "quiz"
+        }
+      ]
+    },
+    {
+      "slug": "module-9-quoting",
+      "title": "Quoting Deliveries",
+      "lessons": [
+        {
+          "slug": "m9-per-mile-quotes",
+          "title": "Lesson 9.1 \u2014 Per-mile quotes",
+          "file": "m9-per-mile-quotes.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "m9-per-stop-quotes",
+          "title": "Lesson 9.2 \u2014 Per-stop, hourly, and flat quotes",
+          "file": "m9-per-stop-quotes.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "m9-surcharges",
+          "title": "Lesson 9.3 \u2014 Fuel surcharges and extra fees",
+          "file": "m9-surcharges.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "m9-quiz-quotes",
+          "title": "Quiz \u2014 Write two quotes",
+          "file": "m9-quiz-quotes.md",
+          "kind": "quiz"
+        }
+      ]
+    },
+    {
+      "slug": "module-10-expense-tracking",
+      "title": "Expense Tracking and Monthly Review",
+      "lessons": [
+        {
+          "slug": "m10-tracker-setup",
+          "title": "Lesson 10.1 \u2014 Setting up the expense tracker",
+          "file": "m10-tracker-setup.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "m10-income-payments",
+          "title": "Lesson 10.2 \u2014 Tracking income and payments",
+          "file": "m10-income-payments.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "m10-monthly-pl",
+          "title": "Lesson 10.3 \u2014 Reading a monthly profit and loss statement",
+          "file": "m10-monthly-pl.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "m10-quiz-pl",
+          "title": "Quiz \u2014 Monthly profit and loss",
+          "file": "m10-quiz-pl.md",
+          "kind": "quiz"
+        }
+      ]
+    },
+    {
+      "slug": "module-11-taxes",
+      "title": "1099 Taxes for Van Drivers",
+      "lessons": [
+        {
+          "slug": "m11-contractor-taxes",
+          "title": "Lesson 11.1 \u2014 How independent contractor income is taxed",
+          "file": "m11-contractor-taxes.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "m11-mileage-or-actual",
+          "title": "Lesson 11.2 \u2014 Standard mileage or actual expenses",
+          "file": "m11-mileage-or-actual.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "m11-estimated-taxes",
+          "title": "Lesson 11.3 \u2014 Estimated taxes and year-end preparation",
+          "file": "m11-estimated-taxes.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "m11-quiz-taxes",
+          "title": "Quiz \u2014 Records and tax dates",
+          "file": "m11-quiz-taxes.md",
+          "kind": "quiz"
+        }
+      ]
+    },
+    {
+      "slug": "finding-work",
+      "title": "Finding Work",
+      "lessons": [
+        {
+          "slug": "courier-carriers",
+          "title": "Lesson 12.1 \u2014 Courier companies and expedite carriers",
+          "file": "courier-carriers.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "load-boards",
+          "title": "Lesson 12.2 \u2014 Load boards and freight brokers",
+          "file": "load-boards.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "last-mile-apps",
+          "title": "Lesson 12.3 \u2014 Last-mile and delivery app programs",
+          "file": "last-mile-apps.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "scams",
+          "title": "Lesson 12.4 \u2014 Avoiding scams and organizing your search",
+          "file": "scams.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "quiz-offers-check",
+          "title": "Quiz \u2014 Verify work offers",
+          "file": "quiz-offers-check.md",
+          "kind": "quiz"
+        }
+      ]
+    },
+    {
+      "slug": "pitching-businesses",
+      "title": "Pitching Local Businesses",
+      "lessons": [
+        {
+          "slug": "prospect-list",
+          "title": "Lesson 13.1 \u2014 Building a local prospect list",
+          "file": "prospect-list.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "customer-needs",
+          "title": "Lesson 13.2 \u2014 Understanding a customer's delivery needs",
+          "file": "customer-needs.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "write-pitch",
+          "title": "Lesson 13.3 \u2014 Writing and delivering a pitch",
+          "file": "write-pitch.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "quiz-pitch",
+          "title": "Quiz \u2014 Price question and follow-up",
+          "file": "quiz-pitch.md",
+          "kind": "quiz"
+        }
+      ]
+    },
+    {
+      "slug": "cargo-securement",
+      "title": "Cargo Securement and Safe Handling",
+      "lessons": [
+        {
+          "slug": "check-freight",
+          "title": "Lesson 14.1 \u2014 Checking freight at pickup",
+          "file": "check-freight.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "loading",
+          "title": "Lesson 14.2 \u2014 Loading and weight distribution",
+          "file": "loading.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "securing",
+          "title": "Lesson 14.3 \u2014 Securing the load",
+          "file": "securing.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "recheck",
+          "title": "Lesson 14.4 \u2014 Checking cargo during the trip",
+          "file": "recheck.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "quiz-securement",
+          "title": "Quiz \u2014 Securement problems",
+          "file": "quiz-securement.md",
+          "kind": "quiz"
+        }
+      ]
+    },
+    {
+      "slug": "customer-service",
+      "title": "Customer Service and Delivery Paperwork",
+      "lessons": [
+        {
+          "slug": "communication",
+          "title": "Lesson 15.1 \u2014 Professional communication",
+          "file": "communication.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "bol-pod",
+          "title": "Lesson 15.2 \u2014 Bills of lading and proof of delivery",
+          "file": "bol-pod.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "rates-invoices",
+          "title": "Lesson 15.3 \u2014 Rate sheets, rate confirmations, and invoices",
+          "file": "rates-invoices.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "claims",
+          "title": "Lesson 15.4 \u2014 Handling problems and claims",
+          "file": "claims.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "quiz-documents",
+          "title": "Quiz \u2014 Sample document errors",
+          "file": "quiz-documents.md",
+          "kind": "quiz"
+        }
+      ]
+    }
+  ],
+  "downloads": [
+    {
+      "id": "van-checklist",
+      "title": "Van comparison and used-van inspection checklist (placeholder)",
+      "file": "van-inspection-checklist-placeholder.txt",
+      "filename": "van-inspection-checklist-placeholder.txt"
+    },
+    {
+      "id": "business-checklist",
+      "title": "Business setup document checklist (placeholder)",
+      "file": "business-setup-checklist-placeholder.txt",
+      "filename": "business-setup-checklist-placeholder.txt"
+    },
+    {
+      "id": "insurance-worksheet",
+      "title": "Insurance quote comparison worksheet (placeholder)",
+      "file": "insurance-quote-worksheet-placeholder.csv",
+      "filename": "insurance-quote-worksheet-placeholder.csv"
+    },
+    {
+      "id": "budget-worksheet",
+      "title": "Startup budget worksheet (placeholder)",
+      "file": "startup-budget-worksheet-placeholder.csv",
+      "filename": "startup-budget-worksheet-placeholder.csv"
+    },
+    {
+      "id": "startup-checklist",
+      "title": "30-day startup checklist (placeholder)",
+      "file": "30-day-startup-checklist-placeholder.txt",
+      "filename": "30-day-startup-checklist-placeholder.txt"
+    },
+    {
+      "id": "pretrip",
+      "title": "Pre-trip inspection checklist (placeholder)",
+      "file": "pre-trip-checklist-placeholder.txt",
+      "filename": "pre-trip-checklist-placeholder.txt"
+    },
+    {
+      "id": "expense-tracker",
+      "title": "Expense and mileage tracker spreadsheet (placeholder)",
+      "file": "expense-mileage-tracker-placeholder.csv",
+      "filename": "expense-mileage-tracker-placeholder.csv"
+    },
+    {
+      "id": "cost-calculator",
+      "title": "Cost per mile calculator (placeholder)",
+      "file": "cost-per-mile-calculator-placeholder.csv",
+      "filename": "cost-per-mile-calculator-placeholder.csv"
+    },
+    {
+      "id": "trip-calculator",
+      "title": "Trip profit and deadhead calculator (placeholder)",
+      "file": "trip-profit-calculator-placeholder.csv",
+      "filename": "trip-profit-calculator-placeholder.csv"
+    },
+    {
+      "id": "quote-worksheet",
+      "title": "Quote and rate sheet worksheet (placeholder)",
+      "file": "quote-rate-sheet-placeholder.csv",
+      "filename": "quote-rate-sheet-placeholder.csv"
+    },
+    {
+      "id": "pl-checklist",
+      "title": "Monthly profit and loss review checklist (placeholder)",
+      "file": "monthly-pl-checklist-placeholder.txt",
+      "filename": "monthly-pl-checklist-placeholder.txt"
+    },
+    {
+      "id": "year-end",
+      "title": "Year-end tax document checklist (placeholder)",
+      "file": "year-end-tax-checklist-placeholder.txt",
+      "filename": "year-end-tax-checklist-placeholder.txt"
+    },
+    {
+      "id": "list",
+      "title": "100 companies and load sources list (placeholder)",
+      "file": "companies-list-placeholder.csv",
+      "filename": "companies-list-placeholder.csv"
+    },
+    {
+      "id": "dot-worksheet",
+      "title": "DOT registration and interstate or intrastate decision worksheet (placeholder)",
+      "file": "dot-decision-worksheet-placeholder.txt",
+      "filename": "dot-decision-worksheet-placeholder.txt"
+    },
+    {
+      "id": "hos-log",
+      "title": "Hours of service quick reference and daily time log (placeholder)",
+      "file": "hours-of-service-log-placeholder.txt",
+      "filename": "hours-of-service-log-placeholder.txt"
+    },
+    {
+      "id": "carrier-packet",
+      "title": "Carrier application packet and lease-on review checklist (placeholder)",
+      "file": "carrier-application-checklist-placeholder.txt",
+      "filename": "carrier-application-checklist-placeholder.txt"
+    },
+    {
+      "id": "broker-checklist",
+      "title": "Load and broker verification checklist (placeholder)",
+      "file": "broker-verification-checklist-placeholder.txt",
+      "filename": "broker-verification-checklist-placeholder.txt"
+    },
+    {
+      "id": "prospect-tracker",
+      "title": "Application and sales prospect tracker (placeholder)",
+      "file": "prospect-tracker-placeholder.csv",
+      "filename": "prospect-tracker-placeholder.csv"
+    },
+    {
+      "id": "pitch-scripts",
+      "title": "Local business pitch scripts and email templates (placeholder)",
+      "file": "pitch-scripts-placeholder.txt",
+      "filename": "pitch-scripts-placeholder.txt"
+    },
+    {
+      "id": "securement-checklist",
+      "title": "Cargo loading and securement checklist (placeholder)",
+      "file": "securement-checklist-placeholder.txt",
+      "filename": "securement-checklist-placeholder.txt"
+    },
+    {
+      "id": "rate-sheet",
+      "title": "Rate sheet template (placeholder)",
+      "file": "rate-sheet-placeholder.csv",
+      "filename": "rate-sheet-placeholder.csv"
+    },
+    {
+      "id": "invoice",
+      "title": "Invoice template (placeholder)",
+      "file": "invoice-placeholder.csv",
+      "filename": "invoice-placeholder.csv"
+    },
+    {
+      "id": "bol",
+      "title": "Bill of lading template (placeholder)",
+      "file": "bill-of-lading-placeholder.txt",
+      "filename": "bill-of-lading-placeholder.txt"
+    },
+    {
+      "id": "pod",
+      "title": "Proof of delivery template (placeholder)",
+      "file": "proof-of-delivery-placeholder.txt",
+      "filename": "proof-of-delivery-placeholder.txt"
+    },
+    {
+      "id": "message-templates",
+      "title": "Customer message templates (placeholder)",
+      "file": "customer-message-templates-placeholder.txt",
+      "filename": "customer-message-templates-placeholder.txt"
+    },
+    {
+      "id": "incident-report",
+      "title": "Incident and damage report template (placeholder)",
+      "file": "incident-report-placeholder.txt",
+      "filename": "incident-report-placeholder.txt"
+    }
+  ],
+  "estimatedTime": "About 12 hours"
+}

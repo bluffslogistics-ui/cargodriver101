@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+:root {
+  --navy: #0b1f3a;
+  --navy-deep: #071526;
+  --navy-mid: #143056;
+  --orange: #f15a22;
+  --orange-dark: #d44714;
+  --cream: #f6f3ee;
+  --ink: #142033;
+  --muted: #5c6b7e;
+  --line: #e4ddd2;
+  --card: #ffffff;
+}
+
+@theme inline {
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --color-navy-mid: var(--navy-mid);
+  --color-orange: var(--orange);
+  --color-orange-dark: var(--orange-dark);
+  --color-cream: var(--cream);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --font-sans: var(--font-source);
+  --font-display: var(--font-barlow);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-source), "Segoe UI", sans-serif;
+}
+
+h1,
+h2,
+h3,
+.display {
+  font-family: var(--font-barlow), "Arial Narrow", sans-serif;
+  letter-spacing: 0.01em;
+}
+
+@layer base {
+  a {
+    color: inherit;
+  }
+}
+
+.prose-course {
+  max-width: 42rem;
+}
+
+.prose-course h2 {
+  margin: 1.6rem 0 0.6rem;
+  font-size: 1.6rem;
+  color: var(--navy);
+}
+
+.prose-course p,
+.prose-course li {
+  line-height: 1.65;
+  color: #243246;
+}
+
+.prose-course ul,
+.prose-course ol {
+  padding-left: 1.2rem;
+}
+
+.prose-course li + li {
+  margin-top: 0.35rem;
+}
+
+.prose-course strong {
+  color: var(--navy);
+}
+
+.road-grid {
+  background-image:
+    linear-gradient(90deg, rgba(241, 90, 34, 0.18) 0 8px, transparent 8px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 40%),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 46px,
+      rgba(255, 255, 255, 0.08) 46px 54px,
+      transparent 54px 100px
+    );
+}

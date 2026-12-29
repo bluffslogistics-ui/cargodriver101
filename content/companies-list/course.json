@@ -1,0 +1,33 @@
+{
+  "slug": "companies-list",
+  "title": "100 Cargo Van Companies and Load Sources List",
+  "summary": "A downloadable directory of courier companies, expedite carriers, last-mile programs, and load boards.",
+  "modules": [
+    {
+      "slug": "using-the-list",
+      "title": "Using the list",
+      "lessons": [
+        {
+          "slug": "what-the-list-includes",
+          "title": "Lesson 1.1 \u2014 What the list includes",
+          "file": "what-the-list-includes.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "how-to-research",
+          "title": "Lesson 1.2 \u2014 How to research a listing",
+          "file": "how-to-research.md",
+          "kind": "lesson"
+        }
+      ]
+    }
+  ],
+  "downloads": [
+    {
+      "id": "list",
+      "title": "100 companies and load sources list (placeholder)",
+      "file": "companies-list-placeholder.csv",
+      "filename": "companies-list-placeholder.csv"
+    }
+  ]
+}
