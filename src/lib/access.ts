@@ -1,5 +1,6 @@
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 import { sql } from "./db";
 import { grantsFor, type ProductSlug } from "./products";
 
@@ -86,6 +87,7 @@ export async function readAccessToken(token: string | undefined): Promise<Access
 }
 
 export async function getAccessSession(): Promise<AccessSession | null> {
+  await connection();
   const store = await cookies();
   return readAccessToken(store.get(COOKIE)?.value);
 }

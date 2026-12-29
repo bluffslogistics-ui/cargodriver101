@@ -58,7 +58,7 @@ h3,
 
 .prose-course {
   max-width: 42rem;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .prose-course h2 {
@@ -121,6 +121,9 @@ h3,
   padding: 0.5rem 0.65rem;
   text-align: left;
   vertical-align: top;
+  min-width: 7.5rem;
+  overflow-wrap: normal;
+  word-break: normal;
 }
 
 .prose-course th {
