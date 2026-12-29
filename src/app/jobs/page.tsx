@@ -32,7 +32,8 @@ async function JobsBody({
           <h1 className="mt-2 text-5xl font-semibold text-navy">Cargo van and courier openings</h1>
           <p className="mt-3 max-w-2xl text-muted">
             Search listings by state and job type. External listings expire 30 days after the date
-            they were found. Paid listings expire 30 days after approval.
+            they were found, or sooner when the source shows an earlier close. Paid listings expire
+            30 days after approval.
           </p>
         </div>
         <Link

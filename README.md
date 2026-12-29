@@ -39,7 +39,7 @@ Lessons, quizzes, and downloads live in `content/<course-slug>/`. Each lesson is
 
 ## Job board
 
-The job board starts with no preloaded openings. External listings can be imported as JSON at `/admin/jobs`. Each external listing shows the source and sends applicants to the employer’s apply page. External listings expire 30 days after `date_found`. Paid listings stay pending until an admin approves them, then run for 30 days. Admin access uses `CARGODRIVER101_ADMIN_TOKEN`.
+The job board includes the verified external openings in `data/seed-jobs-2026-12-28.json`. More external listings can be imported as JSON at `/admin/jobs`. Each external listing shows the source and sends applicants to the employer’s apply page. External listings expire 30 days after `date_found`. Paid listings stay pending until an admin approves them, then run for 30 days. Admin access uses `CARGODRIVER101_ADMIN_TOKEN`.
 
 ## Copy rules
 

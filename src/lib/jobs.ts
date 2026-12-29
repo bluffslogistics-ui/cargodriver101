@@ -301,10 +301,29 @@ export type ExternalListingInput = {
   applyUrl: string;
   source: string;
   dateFound: string;
+  expiresAt: string | null;
 };
 
 function textField(value: unknown): string {
   return typeof value === "string" ? value.trim() : "";
+}
+
+function requirementsField(value: unknown): string {
+  if (Array.isArray(value)) {
+    return value
+      .map((item) => (typeof item === "string" ? item.trim() : ""))
+      .filter(Boolean)
+      .join("\n");
+  }
+  return textField(value);
+}
+
+function parseExpiresAt(value: unknown): string | null {
+  const text = textField(value);
+  if (!text) return null;
+  const date = new Date(text);
+  if (Number.isNaN(date.getTime())) return null;
+  return date.toISOString();
 }
 
 function jobTypeForEmployment(employmentType: string): JobType {
@@ -333,7 +352,8 @@ export function parseExternalListing(raw: unknown): ExternalListingInput | { err
   const employmentType = textField(body.employment_type ?? body.employmentType);
   const pay = textField(body.pay);
   const shortDescription = textField(body.short_description ?? body.shortDescription);
-  const requirements = textField(body.requirements);
+  const requirements = requirementsField(body.requirements);
+  const expiresAt = parseExpiresAt(body.expires_at ?? body.expiresAt);
   const applyUrl = textField(body.apply_url ?? body.applyUrl);
   const source = textField(body.source);
   const dateFound = parseDateFound(textField(body.date_found ?? body.dateFound));
@@ -356,6 +376,9 @@ export function parseExternalListing(raw: unknown): ExternalListingInput | { err
   if (!url) return { error: `${title} needs an https apply URL.` };
   if (source.length < 2 || source.length > 80) return { error: `${title} needs a source.` };
   if (!dateFound) return { error: `${title} needs date_found as YYYY-MM-DD.` };
+  if ((body.expires_at ?? body.expiresAt) && !expiresAt) {
+    return { error: `${title} has an expires_at value that could not be read.` };
+  }
   if (pay.length > 240) return { error: `${title} has pay text that is too long.` };
   if (city.length > 80) return { error: `${title} has a city that is too long.` };
 
@@ -371,6 +394,7 @@ export function parseExternalListing(raw: unknown): ExternalListingInput | { err
     applyUrl: url,
     source,
     dateFound,
+    expiresAt,
   };
 }
 
@@ -404,8 +428,10 @@ export async function importExternalListings(listings: ExternalListingInput[]): 
 
   for (const listing of listings) {
     const location = listing.city ? `${listing.city}, ${listing.state}` : listing.state;
-    const expiresAt = new Date(`${listing.dateFound}T00:00:00Z`);
-    expiresAt.setUTCDate(expiresAt.getUTCDate() + 30);
+    const expiresAt = listing.expiresAt
+      ? new Date(listing.expiresAt)
+      : new Date(`${listing.dateFound}T00:00:00Z`);
+    if (!listing.expiresAt) expiresAt.setUTCDate(expiresAt.getUTCDate() + 30);
     const alreadyExpired = expiresAt.getTime() <= Date.now();
     const status = alreadyExpired ? "expired" : "approved";
     if (alreadyExpired) expired += 1;
@@ -433,7 +459,7 @@ export async function importExternalListings(listings: ExternalListingInput[]): 
              date_found = $14,
              status = $15,
              posted_at = $14::date,
-             expires_at = $14::date + interval '30 days',
+             expires_at = coalesce($17::timestamptz, $14::date + interval '30 days'),
              approved_at = case when $15 = 'approved' then coalesce(approved_at, now()) else approved_at end,
              how_to_apply = $16
          where id = $1`,
@@ -454,6 +480,7 @@ export async function importExternalListings(listings: ExternalListingInput[]): 
           listing.dateFound,
           status,
           "Apply on the employer's site.",
+          listing.expiresAt,
         ],
       );
       updated += 1;
@@ -468,7 +495,7 @@ export async function importExternalListings(listings: ExternalListingInput[]): 
       ) values (
         $1,$2,$3,$4,$5,$6,$7,$8,$9,
         null,$10,$11,$10,$12,$13,false,true,
-        true,$14,$15,$16::date,$16::date,$16::date + interval '30 days',
+        true,$14,$15,$16::date,$16::date,coalesce($17::timestamptz, $16::date + interval '30 days'),
         case when $13 = 'approved' then now() else null end
       )`,
       [
@@ -488,6 +515,7 @@ export async function importExternalListings(listings: ExternalListingInput[]): 
         listing.employmentType,
         listing.requirements,
         listing.dateFound,
+        listing.expiresAt,
       ],
     );
     imported += 1;
