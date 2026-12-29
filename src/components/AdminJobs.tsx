@@ -22,6 +22,37 @@ export function AdminJobs({ jobs }: { jobs: JobListing[] }) {
     window.location.reload();
   }
 
+  async function importListings(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const pasted = String(new FormData(form).get("json") ?? "").trim();
+    const file = (form.elements.namedItem("file") as HTMLInputElement | null)?.files?.[0];
+    const text = file ? await file.text() : pasted;
+    if (!text) {
+      setMessage("Paste JSON or choose a JSON file.");
+      return;
+    }
+    setMessage("");
+    const response = await fetch("/api/admin/jobs", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ action: "import", json: text }),
+    });
+    const data = (await response.json()) as {
+      error?: string;
+      imported?: number;
+      updated?: number;
+      expired?: number;
+    };
+    if (!response.ok) {
+      setMessage(data.error ?? "The listings could not be imported.");
+      return;
+    }
+    setMessage(
+      `Imported ${data.imported ?? 0}, updated ${data.updated ?? 0}, already expired ${data.expired ?? 0}. Refresh the page to see them in the list.`,
+    );
+  }
+
   async function seed(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
@@ -70,6 +101,25 @@ export function AdminJobs({ jobs }: { jobs: JobListing[] }) {
           </li>
         ))}
       </ul>
+
+      <form onSubmit={importListings} className="grid gap-3 rounded-2xl border border-line bg-white p-5">
+        <h2 className="text-2xl font-semibold text-navy">Import external listings</h2>
+        <p className="text-sm leading-6 text-muted">
+          Paste or upload a JSON array. Each listing needs title, company, city, state,
+          employment_type, short_description, requirements, apply_url, source, and date_found. Pay is
+          optional and is shown only when present. Listings expire 30 days after date_found.
+        </p>
+        <textarea
+          name="json"
+          rows={8}
+          placeholder='[{"title":"...","company":"...","city":"...","state":"NE","employment_type":"...","short_description":"...","requirements":"...","apply_url":"https://...","source":"...","date_found":"2026-12-29"}]'
+          className="rounded-md border border-line px-3 py-2 font-mono text-sm"
+        />
+        <input name="file" type="file" accept="application/json,.json" className="text-sm" />
+        <button type="submit" className="min-h-12 rounded-md bg-navy px-4 text-sm font-semibold text-white">
+          Import JSON
+        </button>
+      </form>
 
       <form onSubmit={seed} className="grid gap-3 rounded-2xl border border-line bg-white p-5">
         <h2 className="text-2xl font-semibold text-navy">Add a sample listing</h2>

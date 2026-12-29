@@ -1,5 +1,12 @@
 import { requestIsAdmin } from "@/lib/admin";
-import { insertListing, listAdminJobs, parseListingInput, setListingStatus } from "@/lib/jobs";
+import {
+  importExternalListings,
+  insertListing,
+  listAdminJobs,
+  parseExternalImport,
+  parseListingInput,
+  setListingStatus,
+} from "@/lib/jobs";
 
 export async function GET() {
   if (!(await requestIsAdmin())) {
@@ -36,6 +43,23 @@ export async function POST(request: Request) {
       },
     );
     return Response.json({ ok: true, id });
+  }
+
+  if (action === "import") {
+    let payload: unknown = body.listings ?? body.json;
+    if (typeof payload === "string") {
+      try {
+        payload = JSON.parse(payload) as unknown;
+      } catch {
+        return Response.json({ error: "The JSON could not be read." }, { status: 400 });
+      }
+    }
+    const parsed = parseExternalImport(payload);
+    if ("error" in parsed) {
+      return Response.json({ error: parsed.error }, { status: 400 });
+    }
+    const result = await importExternalListings(parsed);
+    return Response.json({ ok: true, ...result });
   }
 
   const id = typeof body.id === "string" ? body.id : "";

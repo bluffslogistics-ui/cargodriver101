@@ -31,8 +31,9 @@ async function JobsBody({
           <p className="text-sm font-semibold uppercase tracking-[0.16em] text-orange">Job board</p>
           <h1 className="mt-2 text-5xl font-semibold text-navy">Cargo van and courier openings</h1>
           <p className="mt-3 max-w-2xl text-muted">
-            Search listings by state and job type. Listings expire after 30 days. Sample listings, if
-            any are shown, are labeled and are not current openings.
+            Search listings by state and job type. External listings expire 30 days after the date
+            they were found, or sooner when the source shows an earlier close. Paid listings expire
+            30 days after approval.
           </p>
         </div>
         <Link
@@ -92,7 +93,7 @@ async function JobsBody({
           <li key={job.id} className="rounded-2xl border border-line bg-white p-5">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-orange">
               {job.is_seed ? "Sample listing · " : ""}
-              {jobTypeLabel(job.job_type)} · {job.location_label}
+              {job.employment_type || jobTypeLabel(job.job_type)} · {job.location_label}
             </p>
             <h2 className="mt-1 text-2xl font-semibold text-navy">
               <Link href={`/jobs/${job.id}`} className="no-underline hover:underline">
@@ -101,6 +102,11 @@ async function JobsBody({
             </h2>
             <p className="mt-1 text-sm text-muted">{job.company}</p>
             {job.pay_info ? <p className="mt-2 text-sm text-ink">{job.pay_info}</p> : null}
+            {job.is_external && job.source_name ? (
+              <p className="mt-2 text-sm text-muted">
+                Found on {job.source_name}, apply on the employer&apos;s site
+              </p>
+            ) : null}
           </li>
         ))}
       </ul>
