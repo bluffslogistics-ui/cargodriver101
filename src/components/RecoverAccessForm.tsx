@@ -26,7 +26,7 @@ export function RecoverAccessForm() {
       <label htmlFor="purchase-email" className="block text-sm font-semibold text-navy">
         Purchase email
       </label>
-      <p className="mt-1 text-sm leading-6 text-muted">
+      <p id="purchase-email-help" className="mt-1 text-sm leading-6 text-muted">
         Enter the email used at checkout. If it matches a paid purchase, we email the access link.
         The link is never shown on this page.
       </p>
@@ -38,6 +38,8 @@ export function RecoverAccessForm() {
         className="mt-3 w-full rounded-md border border-line px-3 py-3 text-sm"
         autoComplete="email"
         required
+        aria-describedby="purchase-email-help"
+        aria-invalid={message && !message.startsWith("If that email") ? true : undefined}
       />
       <button
         type="submit"
@@ -46,7 +48,11 @@ export function RecoverAccessForm() {
       >
         {busy ? "Sending…" : "Email my access link"}
       </button>
-      {message ? <p className="mt-3 text-sm leading-6 text-muted">{message}</p> : null}
+      {message ? (
+        <p className="mt-3 text-sm leading-6 text-muted" role="status" aria-live="polite">
+          {message}
+        </p>
+      ) : null}
     </form>
   );
 }

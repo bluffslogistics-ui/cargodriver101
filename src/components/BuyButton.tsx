@@ -108,7 +108,11 @@ export function BuyButton({
       >
         {busy ? (lang === "es" ? "Abriendo el pago…" : "Opening checkout…") : label}
       </button>
-      {message ? <p className="mt-2 text-xs text-orange-dark">{message}</p> : null}
+      {message ? (
+        <p className="mt-2 text-xs text-orange-dark" role="alert">
+          {message}
+        </p>
+      ) : null}
     </div>
   );
 }

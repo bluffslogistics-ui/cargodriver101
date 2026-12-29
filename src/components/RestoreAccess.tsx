@@ -32,7 +32,7 @@ export function RestoreAccess() {
       <label htmlFor="session-id" className="block text-sm font-semibold text-navy">
         Restore with a checkout session
       </label>
-      <p className="mt-1 text-sm leading-6 text-muted">
+      <p id="session-id-help" className="mt-1 text-sm leading-6 text-muted">
         Paste the session id from your thank-you link. It starts with cs_.
       </p>
       <input
@@ -42,6 +42,8 @@ export function RestoreAccess() {
         className="mt-3 w-full rounded-md border border-line px-3 py-3 text-sm"
         autoComplete="off"
         spellCheck={false}
+        required
+        aria-describedby="session-id-help"
       />
       <button
         type="submit"
@@ -50,7 +52,11 @@ export function RestoreAccess() {
       >
         {busy ? "Checking…" : "Restore access"}
       </button>
-      {message ? <p className="mt-2 text-sm text-orange-dark">{message}</p> : null}
+      {message ? (
+        <p className="mt-2 text-sm text-orange-dark" role="alert">
+          {message}
+        </p>
+      ) : null}
     </form>
   );
 }

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { JobDisclaimer } from "@/components/JobDisclaimer";
-import { jobTypeLabel, jobTypes, listPublicJobs, usStates } from "@/lib/jobs";
+import { jobTypeLabel, jobTypes, listPublicJobs, usStateNames, usStates } from "@/lib/jobs";
 
 export const metadata: Metadata = {
   title: "Jobs",
@@ -64,7 +64,7 @@ async function JobsBody({
             <option value="">All states</option>
             {usStates.map((state) => (
               <option key={state} value={state}>
-                {state}
+                {usStateNames[state]} ({state})
               </option>
             ))}
           </select>

@@ -91,7 +91,11 @@ export function PostJobForm({ sessionId }: { sessionId: string }) {
       <button type="submit" disabled={busy} className="min-h-12 rounded-md bg-navy px-4 text-sm font-semibold text-white disabled:opacity-70">
         {busy ? "Submitting…" : "Submit listing for review"}
       </button>
-      {message ? <p className="text-sm text-orange-dark">{message}</p> : null}
+      {message ? (
+        <p className="text-sm text-orange-dark" role="alert">
+          {message}
+        </p>
+      ) : null}
     </form>
   );
 }

@@ -15,7 +15,7 @@ export function ProductCard({ product }: { product: Product }) {
         </p>
         <p className="display text-3xl font-semibold text-navy">{product.priceLabel}</p>
       </div>
-      <h3 className="mt-3 text-2xl font-semibold text-navy">{product.name}</h3>
+      <h2 className="mt-3 text-2xl font-semibold text-navy">{product.name}</h2>
       <p className="mt-2 flex-1 text-sm leading-6 text-muted">{product.description}</p>
       {product.estimatedTime ? (
         <p className="mt-2 text-xs font-semibold uppercase tracking-[0.12em] text-navy">

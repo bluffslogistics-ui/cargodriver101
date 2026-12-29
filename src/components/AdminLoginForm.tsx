@@ -46,7 +46,11 @@ export function AdminLoginForm() {
       >
         {busy ? "Checking…" : "Open admin"}
       </button>
-      {message ? <p className="mt-3 text-sm text-orange-dark">{message}</p> : null}
+      {message ? (
+        <p className="mt-3 text-sm text-orange-dark" role="alert">
+          {message}
+        </p>
+      ) : null}
     </form>
   );
 }
