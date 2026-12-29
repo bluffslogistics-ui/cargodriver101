@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { sql } from "./db";
-import { isJobType, usStates } from "./job-options";
+import { isJobType, usStates, type JobType } from "./job-options";
 
 export { isJobType, jobTypeLabel, jobTypes, usStates, type JobType } from "./job-options";
 
@@ -22,6 +22,10 @@ export type JobListing = {
   status: string;
   is_seed: boolean;
   is_free: boolean;
+  is_external: boolean;
+  employment_type: string | null;
+  requirements: string | null;
+  date_found: string | null;
   stripe_session_id: string | null;
   contact_email: string | null;
   posted_at: string | null;
@@ -60,7 +64,7 @@ export async function listPublicJobs(filters: {
   if (filters.q?.trim()) {
     params.push(`%${filters.q.trim().slice(0, 80)}%`);
     clauses.push(
-      `(title ilike $${params.length} or company ilike $${params.length} or location_label ilike $${params.length} or description ilike $${params.length})`,
+      `(title ilike $${params.length} or company ilike $${params.length} or location_label ilike $${params.length} or description ilike $${params.length} or coalesce(requirements, '') ilike $${params.length})`,
     );
   }
 
@@ -283,4 +287,211 @@ export async function setListingStatus(
     [id, status],
   );
   return rows.length > 0;
+}
+
+export type ExternalListingInput = {
+  title: string;
+  company: string;
+  city: string;
+  state: string;
+  employmentType: string;
+  pay: string;
+  shortDescription: string;
+  requirements: string;
+  applyUrl: string;
+  source: string;
+  dateFound: string;
+};
+
+function textField(value: unknown): string {
+  return typeof value === "string" ? value.trim() : "";
+}
+
+function jobTypeForEmployment(employmentType: string): JobType {
+  const value = employmentType.trim().toLowerCase();
+  if (isJobType(value)) return value;
+  if (value.includes("owner")) return "owner-operator";
+  if (value.includes("last")) return "last-mile";
+  if (value.includes("courier")) return "courier";
+  return "cargo-van";
+}
+
+function parseDateFound(value: string): string | null {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+  const date = new Date(`${value}T00:00:00Z`);
+  if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value) return null;
+  return value;
+}
+
+export function parseExternalListing(raw: unknown): ExternalListingInput | { error: string } {
+  if (!raw || typeof raw !== "object") return { error: "Each listing must be an object." };
+  const body = raw as Record<string, unknown>;
+  const title = textField(body.title);
+  const company = textField(body.company);
+  const city = textField(body.city);
+  const state = textField(body.state).toUpperCase();
+  const employmentType = textField(body.employment_type ?? body.employmentType);
+  const pay = textField(body.pay);
+  const shortDescription = textField(body.short_description ?? body.shortDescription);
+  const requirements = textField(body.requirements);
+  const applyUrl = textField(body.apply_url ?? body.applyUrl);
+  const source = textField(body.source);
+  const dateFound = parseDateFound(textField(body.date_found ?? body.dateFound));
+
+  if (title.length < 4 || title.length > 140) return { error: "Each listing needs a title." };
+  if (company.length < 2 || company.length > 120) return { error: `${title || "A listing"} needs a company.` };
+  if (!usStates.includes(state as (typeof usStates)[number])) {
+    return { error: `${title} needs a two-letter state.` };
+  }
+  if (employmentType.length < 2 || employmentType.length > 80) {
+    return { error: `${title} needs an employment type.` };
+  }
+  if (shortDescription.length < 20 || shortDescription.length > 2000) {
+    return { error: `${title} needs a short description.` };
+  }
+  if (requirements.length < 8 || requirements.length > 2000) {
+    return { error: `${title} needs requirements.` };
+  }
+  const url = safeHttpsUrl(applyUrl);
+  if (!url) return { error: `${title} needs an https apply URL.` };
+  if (source.length < 2 || source.length > 80) return { error: `${title} needs a source.` };
+  if (!dateFound) return { error: `${title} needs date_found as YYYY-MM-DD.` };
+  if (pay.length > 240) return { error: `${title} has pay text that is too long.` };
+  if (city.length > 80) return { error: `${title} has a city that is too long.` };
+
+  return {
+    title,
+    company,
+    city,
+    state,
+    employmentType,
+    pay,
+    shortDescription,
+    requirements,
+    applyUrl: url,
+    source,
+    dateFound,
+  };
+}
+
+export function parseExternalImport(raw: unknown): ExternalListingInput[] | { error: string } {
+  const rows = Array.isArray(raw)
+    ? raw
+    : raw && typeof raw === "object" && Array.isArray((raw as { listings?: unknown }).listings)
+      ? (raw as { listings: unknown[] }).listings
+      : null;
+  if (!rows) return { error: "Paste a JSON array of listings, or an object with a listings array." };
+  if (rows.length === 0) return { error: "The JSON file has no listings." };
+  if (rows.length > 50) return { error: "Import at most 50 listings at a time." };
+
+  const listings: ExternalListingInput[] = [];
+  for (const row of rows) {
+    const parsed = parseExternalListing(row);
+    if ("error" in parsed) return parsed;
+    listings.push(parsed);
+  }
+  return listings;
+}
+
+export async function importExternalListings(listings: ExternalListingInput[]): Promise<{
+  imported: number;
+  updated: number;
+  expired: number;
+}> {
+  let imported = 0;
+  let updated = 0;
+  let expired = 0;
+
+  for (const listing of listings) {
+    const location = listing.city ? `${listing.city}, ${listing.state}` : listing.state;
+    const expiresAt = new Date(`${listing.dateFound}T00:00:00Z`);
+    expiresAt.setUTCDate(expiresAt.getUTCDate() + 30);
+    const alreadyExpired = expiresAt.getTime() <= Date.now();
+    const status = alreadyExpired ? "expired" : "approved";
+    if (alreadyExpired) expired += 1;
+
+    const existing = await sql<{ id: string }>(
+      `select id from job_listings where is_external = true and apply_url = $1`,
+      [listing.applyUrl],
+    );
+
+    if (existing[0]?.id) {
+      await sql(
+        `update job_listings
+         set title = $2,
+             company = $3,
+             city = $4,
+             state = $5,
+             location_label = $6,
+             job_type = $7,
+             employment_type = $8,
+             pay_info = $9,
+             description = $10,
+             requirements = $11,
+             source_name = $12,
+             source_url = $13,
+             date_found = $14,
+             status = $15,
+             posted_at = $14::date,
+             expires_at = $14::date + interval '30 days',
+             approved_at = case when $15 = 'approved' then coalesce(approved_at, now()) else approved_at end,
+             how_to_apply = $16
+         where id = $1`,
+        [
+          existing[0].id,
+          listing.title,
+          listing.company,
+          listing.city || null,
+          listing.state,
+          location,
+          jobTypeForEmployment(listing.employmentType),
+          listing.employmentType,
+          listing.pay || null,
+          listing.shortDescription,
+          listing.requirements,
+          listing.source,
+          listing.applyUrl,
+          listing.dateFound,
+          status,
+          "Apply on the employer's site.",
+        ],
+      );
+      updated += 1;
+      continue;
+    }
+
+    await sql(
+      `insert into job_listings (
+        id, title, company, city, state, location_label, job_type, pay_info, description,
+        apply_email, apply_url, how_to_apply, source_url, source_name, status, is_seed, is_free,
+        is_external, employment_type, requirements, date_found, posted_at, expires_at, approved_at
+      ) values (
+        $1,$2,$3,$4,$5,$6,$7,$8,$9,
+        null,$10,$11,$10,$12,$13,false,true,
+        true,$14,$15,$16::date,$16::date,$16::date + interval '30 days',
+        case when $13 = 'approved' then now() else null end
+      )`,
+      [
+        `job-${randomUUID()}`,
+        listing.title,
+        listing.company,
+        listing.city || null,
+        listing.state,
+        location,
+        jobTypeForEmployment(listing.employmentType),
+        listing.pay || null,
+        listing.shortDescription,
+        listing.applyUrl,
+        "Apply on the employer's site.",
+        listing.source,
+        status,
+        listing.employmentType,
+        listing.requirements,
+        listing.dateFound,
+      ],
+    );
+    imported += 1;
+  }
+
+  return { imported, updated, expired };
 }

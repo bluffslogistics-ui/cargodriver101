@@ -24,7 +24,7 @@ async function JobBody({ params }: { params: Promise<{ id: string }> }) {
       </Link>
       <p className="mt-4 text-sm font-semibold uppercase tracking-[0.16em] text-orange">
         {job.is_seed ? "Sample listing · " : ""}
-        {jobTypeLabel(job.job_type)} · {job.location_label}
+        {job.employment_type || jobTypeLabel(job.job_type)} · {job.location_label}
       </p>
       {job.is_seed ? (
         <p className="mt-3 rounded-xl border border-line bg-white px-4 py-3 text-sm leading-6 text-navy">
@@ -34,6 +34,11 @@ async function JobBody({ params }: { params: Promise<{ id: string }> }) {
       ) : null}
       <h1 className="mt-2 text-4xl font-semibold text-navy">{job.title}</h1>
       <p className="mt-2 text-lg text-muted">{job.company}</p>
+      {job.is_external && job.source_name ? (
+        <p className="mt-3 text-sm leading-6 text-muted">
+          Found on {job.source_name}, apply on the employer&apos;s site
+        </p>
+      ) : null}
       <div className="mt-6">
         <JobDisclaimer />
       </div>
@@ -47,9 +52,21 @@ async function JobBody({ params }: { params: Promise<{ id: string }> }) {
         <h2 className="text-2xl font-semibold text-navy">Description</h2>
         <p className="mt-2 whitespace-pre-wrap leading-7 text-muted">{job.description}</p>
       </section>
+      {job.requirements ? (
+        <section className="mt-6">
+          <h2 className="text-2xl font-semibold text-navy">Requirements</h2>
+          <p className="mt-2 whitespace-pre-wrap leading-7 text-muted">{job.requirements}</p>
+        </section>
+      ) : null}
       <section className="mt-6">
         <h2 className="text-2xl font-semibold text-navy">How to apply</h2>
-        <p className="mt-2 leading-7 text-muted">{job.how_to_apply}</p>
+        {job.is_external ? (
+          <p className="mt-2 leading-7 text-muted">
+            Apply on the employer&apos;s site. CargoDriver101 does not receive applications.
+          </p>
+        ) : (
+          <p className="mt-2 leading-7 text-muted">{job.how_to_apply}</p>
+        )}
         <div className="mt-4 flex flex-col gap-2">
           {job.apply_email ? (
             <a className="font-semibold text-navy" href={`mailto:${job.apply_email}`}>
@@ -57,8 +74,13 @@ async function JobBody({ params }: { params: Promise<{ id: string }> }) {
             </a>
           ) : null}
           {job.apply_url ? (
-            <a className="font-semibold text-navy" href={job.apply_url} target="_blank" rel="noopener noreferrer">
-              Open the apply link
+            <a
+              className="inline-flex min-h-12 w-fit items-center justify-center rounded-md bg-orange px-4 text-sm font-semibold text-white no-underline hover:bg-orange-dark"
+              href={job.apply_url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Apply
             </a>
           ) : null}
         </div>
@@ -69,6 +91,17 @@ async function JobBody({ params }: { params: Promise<{ id: string }> }) {
           <a href={job.source_url} target="_blank" rel="noopener noreferrer" className="font-semibold text-navy">
             {job.source_name ?? "Original posting"}
           </a>
+        </p>
+      ) : null}
+      {job.date_found ? (
+        <p className="mt-2 text-sm text-muted">
+          Found{" "}
+          {new Date(
+            String(job.date_found).includes("T")
+              ? String(job.date_found)
+              : `${String(job.date_found).slice(0, 10)}T00:00:00Z`,
+          ).toLocaleDateString("en-US")}
+          .
         </p>
       ) : null}
       {job.expires_at ? (
