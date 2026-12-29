@@ -8,10 +8,12 @@ export function BuyButton({
   slug,
   label,
   featured = false,
+  lang = "en",
 }: {
   slug: string;
   label: string;
   featured?: boolean;
+  lang?: "en" | "es";
 }) {
   const [status, setStatus] = useState<Status>("loading");
   const [message, setMessage] = useState("");
@@ -44,13 +46,20 @@ export function BuyButton({
       });
       const data = (await response.json()) as { url?: string; error?: string };
       if (!response.ok || !data.url) {
-        setMessage(data.error ?? "Checkout is not available yet.");
+        setMessage(
+          data.error ??
+            (lang === "es" ? "El pago aún no está disponible." : "Checkout is not available yet."),
+        );
         setBusy(false);
         return;
       }
       window.location.href = data.url;
     } catch {
-      setMessage("Checkout could not start. Try again in a moment.");
+      setMessage(
+        lang === "es"
+          ? "No se pudo abrir el pago. Inténtelo de nuevo en un momento."
+          : "Checkout could not start. Try again in a moment.",
+      );
       setBusy(false);
     }
   }
@@ -66,12 +75,22 @@ export function BuyButton({
           className={`${base} cursor-not-allowed border border-navy/15 bg-white text-navy`}
           disabled
         >
-          {status === "loading" ? "Checking checkout…" : "Checkout coming soon"}
+          {status === "loading"
+            ? lang === "es"
+              ? "Comprobando el pago…"
+              : "Checking checkout…"
+            : lang === "es"
+              ? "Pago disponible pronto"
+              : "Checkout coming soon"}
         </button>
         <p className="mt-2 text-xs leading-5 text-muted">
           {status === "soon"
-            ? "Payments are not open yet. The course pages and prices are ready for preview."
-            : "Confirming whether checkout is open."}
+            ? lang === "es"
+              ? "Los pagos aún no están abiertos. Las páginas del curso y los precios están listos para revisar."
+              : "Payments are not open yet. The course pages and prices are ready for preview."
+            : lang === "es"
+              ? "Confirmando si el pago está abierto."
+              : "Confirming whether checkout is open."}
         </p>
       </div>
     );
@@ -87,7 +106,7 @@ export function BuyButton({
           featured ? "bg-orange text-white hover:bg-orange-dark" : "bg-navy text-white hover:bg-navy-mid"
         } disabled:opacity-70`}
       >
-        {busy ? "Opening checkout…" : label}
+        {busy ? (lang === "es" ? "Abriendo el pago…" : "Opening checkout…") : label}
       </button>
       {message ? <p className="mt-2 text-xs text-orange-dark">{message}</p> : null}
     </div>

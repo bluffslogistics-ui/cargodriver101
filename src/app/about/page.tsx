@@ -34,7 +34,7 @@ export default function AboutPage() {
       </div>
 
       <section className="mt-10 rounded-2xl border border-line bg-white p-6">
-        <h2 className="text-3xl font-semibold text-navy">This system built QuickCourier</h2>
+        <h2 className="text-3xl font-semibold text-navy">Methods from running QuickCourier</h2>
         <p className="mt-3 text-base leading-7 text-muted">
           The pricing methods, startup steps, and paperwork in these courses come from running
           QuickCourier. The company is still an operating courier business in Omaha, Nebraska.

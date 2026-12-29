@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { accessCookieName, cookieOptions } from "@/lib/access";
+import { accessCookieName, cookieOptions, getAccessSession } from "@/lib/access";
 import { accessLinkIsValid, validCheckoutSessionId } from "@/lib/access-links";
 import { fulfillCheckoutSession } from "@/lib/fulfillment";
 import { getStripe } from "@/lib/stripe";
@@ -19,7 +19,7 @@ export async function GET(request: Request) {
   }
 
   const session = await stripe.checkout.sessions.retrieve(sessionId);
-  const result = await fulfillCheckoutSession(session);
+  const result = await fulfillCheckoutSession(session, await getAccessSession());
   if (!result.paid || !result.token || !result.productSlug) {
     return NextResponse.redirect(new URL("/get-back-into-my-course", url.origin));
   }

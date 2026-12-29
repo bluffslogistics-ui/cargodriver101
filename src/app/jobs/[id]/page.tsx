@@ -23,8 +23,15 @@ async function JobBody({ params }: { params: Promise<{ id: string }> }) {
         Back to jobs
       </Link>
       <p className="mt-4 text-sm font-semibold uppercase tracking-[0.16em] text-orange">
+        {job.is_seed ? "Sample listing · " : ""}
         {jobTypeLabel(job.job_type)} · {job.location_label}
       </p>
+      {job.is_seed ? (
+        <p className="mt-3 rounded-xl border border-line bg-white px-4 py-3 text-sm leading-6 text-navy">
+          Sample listing. This is an example of how a job board listing looks. It is not a current
+          opening.
+        </p>
+      ) : null}
       <h1 className="mt-2 text-4xl font-semibold text-navy">{job.title}</h1>
       <p className="mt-2 text-lg text-muted">{job.company}</p>
       <div className="mt-6">

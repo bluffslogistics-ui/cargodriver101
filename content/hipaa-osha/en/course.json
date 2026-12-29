@@ -1,22 +1,143 @@
 {
   "slug": "hipaa-osha",
   "title": "HIPAA + OSHA Bloodborne Pathogens Training",
-  "summary": "PLACEHOLDER. The finished English lessons are not posted yet.",
+  "summary": "Self-paced HIPAA and OSHA bloodborne pathogens training in English.",
   "language": "en",
-  "placeholder": true,
+  "placeholder": false,
   "modules": [
     {
-      "slug": "placeholder",
-      "title": "PLACEHOLDER — English lessons not posted",
+      "slug": "start",
+      "title": "Start Here",
       "lessons": [
         {
-          "slug": "placeholder-notice",
-          "title": "PLACEHOLDER — English course files not posted",
-          "file": "placeholder-notice.md",
+          "slug": "start-here",
+          "title": "Start Here",
+          "file": "start-here.md",
+          "kind": "lesson"
+        }
+      ]
+    },
+    {
+      "slug": "hipaa",
+      "title": "HIPAA Training",
+      "lessons": [
+        {
+          "slug": "hipaa-guide",
+          "title": "HIPAA Training Guide",
+          "file": "hipaa-training-guide.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "hipaa-card",
+          "title": "HIPAA Quick Reference Card",
+          "file": "hipaa-quick-reference-card.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "quiz-hipaa",
+          "title": "Quiz — HIPAA",
+          "file": "quiz-hipaa.md",
+          "kind": "quiz"
+        }
+      ]
+    },
+    {
+      "slug": "osha",
+      "title": "OSHA Bloodborne Pathogens",
+      "lessons": [
+        {
+          "slug": "osha-guide",
+          "title": "OSHA Bloodborne Pathogens Guide",
+          "file": "osha-bbp-guide.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "quiz-osha",
+          "title": "Quiz — OSHA bloodborne pathogens",
+          "file": "quiz-osha-bbp.md",
+          "kind": "quiz"
+        }
+      ]
+    },
+    {
+      "slug": "specimen",
+      "title": "Specimen Transport and Safety",
+      "lessons": [
+        {
+          "slug": "specimen-guide",
+          "title": "Specimen Transport and Safety",
+          "file": "specimen-transport-safety.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "quiz-specimen",
+          "title": "Quiz — Specimen transport and safety",
+          "file": "quiz-specimen-transport.md",
+          "kind": "quiz"
+        }
+      ]
+    },
+    {
+      "slug": "forms",
+      "title": "Forms and templates",
+      "lessons": [
+        {
+          "slug": "exposure-plan",
+          "title": "Exposure Control Plan Template",
+          "file": "exposure-control-plan-template.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "incident-form",
+          "title": "Incident Report Form",
+          "file": "incident-report-form.md",
           "kind": "lesson"
         }
       ]
     }
   ],
-  "downloads": []
+  "downloads": [
+    {
+      "id": "start-here",
+      "title": "Start Here (PDF)",
+      "file": "start-here.pdf",
+      "filename": "start-here.pdf"
+    },
+    {
+      "id": "hipaa-guide",
+      "title": "HIPAA training guide (PDF)",
+      "file": "hipaa-training-guide.pdf",
+      "filename": "hipaa-training-guide.pdf"
+    },
+    {
+      "id": "hipaa-card",
+      "title": "HIPAA quick reference card (PDF)",
+      "file": "hipaa-quick-reference-card.pdf",
+      "filename": "hipaa-quick-reference-card.pdf"
+    },
+    {
+      "id": "osha-guide",
+      "title": "OSHA bloodborne pathogens guide (PDF)",
+      "file": "osha-bbp-guide.pdf",
+      "filename": "osha-bbp-guide.pdf"
+    },
+    {
+      "id": "specimen-guide",
+      "title": "Specimen transport and safety guide (PDF)",
+      "file": "specimen-transport-safety.pdf",
+      "filename": "specimen-transport-safety.pdf"
+    },
+    {
+      "id": "exposure-plan",
+      "title": "Exposure control plan template (PDF)",
+      "file": "exposure-control-plan-template.pdf",
+      "filename": "exposure-control-plan-template.pdf"
+    },
+    {
+      "id": "incident-form",
+      "title": "Incident report form (PDF)",
+      "file": "incident-report-form.pdf",
+      "filename": "incident-report-form.pdf"
+    }
+  ]
 }

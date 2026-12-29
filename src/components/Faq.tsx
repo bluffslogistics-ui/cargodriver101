@@ -21,7 +21,7 @@ const faqs = [
   },
   {
     q: "Can I take HIPAA + OSHA Bloodborne Pathogens Training in Spanish?",
-    a: "Yes. The $39 product includes English and Spanish versions. Choose the language when you open the course. The Full System includes both versions. The finished lesson files are not posted yet.",
+    a: "Yes. The $39 product includes English and Spanish versions. Choose the language when you open the course. The Full System includes both versions.",
   },
   {
     q: "How do I open a course after I buy it?",

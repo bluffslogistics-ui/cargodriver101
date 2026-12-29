@@ -72,7 +72,7 @@ async function LearnBody({
         <div className="mt-6 rounded-2xl border border-line bg-white p-4">
           <p className="font-semibold text-navy">HIPAA + OSHA Bloodborne Pathogens Training</p>
           <p className="mt-2 text-sm leading-6 text-muted">
-            The Full System includes both language versions. The finished lessons are not posted yet.
+            The Full System includes both language versions.
           </p>
           <div className="mt-3 flex flex-wrap gap-3">
             <Link href={courseHref("hipaa-osha", "en")} className="font-semibold text-navy">

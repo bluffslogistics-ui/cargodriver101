@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { accessCookieName, cookieOptions } from "@/lib/access";
+import { accessCookieName, cookieOptions, getAccessSession } from "@/lib/access";
 import { validCheckoutSessionId } from "@/lib/access-links";
 import { fulfillCheckoutSession } from "@/lib/fulfillment";
 import { publicOrigin } from "@/lib/origin";
@@ -24,7 +24,7 @@ export async function POST(request: Request) {
   }
 
   const session = await stripe.checkout.sessions.retrieve(sessionId);
-  const result = await fulfillCheckoutSession(session);
+  const result = await fulfillCheckoutSession(session, await getAccessSession());
   if (result.jobListing) {
     return Response.json(
       { error: "That checkout session is for a job listing, not a course." },

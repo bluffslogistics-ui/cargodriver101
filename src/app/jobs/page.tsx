@@ -31,7 +31,8 @@ async function JobsBody({
           <p className="text-sm font-semibold uppercase tracking-[0.16em] text-orange">Job board</p>
           <h1 className="mt-2 text-5xl font-semibold text-navy">Cargo van and courier openings</h1>
           <p className="mt-3 max-w-2xl text-muted">
-            Search nationwide listings by state and job type. Listings expire after 30 days.
+            Search listings by state and job type. Listings expire after 30 days. Sample listings, if
+            any are shown, are labeled and are not current openings.
           </p>
         </div>
         <Link
@@ -90,6 +91,7 @@ async function JobsBody({
         {jobs.map((job) => (
           <li key={job.id} className="rounded-2xl border border-line bg-white p-5">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-orange">
+              {job.is_seed ? "Sample listing · " : ""}
               {jobTypeLabel(job.job_type)} · {job.location_label}
             </p>
             <h2 className="mt-1 text-2xl font-semibold text-navy">

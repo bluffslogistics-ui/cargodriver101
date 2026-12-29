@@ -27,11 +27,14 @@ export async function POST(request: Request) {
     if ("error" in parsed) {
       return Response.json({ error: parsed.error }, { status: 400 });
     }
-    const id = await insertListing(parsed, {
-      status: "approved",
-      isFree: true,
-      isSeed: true,
-    });
+    const id = await insertListing(
+      { ...parsed, payInfo: "" },
+      {
+        status: "approved",
+        isFree: true,
+        isSeed: true,
+      },
+    );
     return Response.json({ ok: true, id });
   }
 

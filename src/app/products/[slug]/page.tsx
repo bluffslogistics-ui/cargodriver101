@@ -33,7 +33,7 @@ export async function generateMetadata({
     ? "Capacitación HIPAA + OSHA sobre patógenos transmitidos por la sangre"
     : product.name;
   const description = spanish
-    ? "PLACEHOLDER. Las lecciones terminadas en español aún no están publicadas."
+    ? "Capacitación a su propio ritmo de HIPAA y OSHA sobre patógenos transmitidos por la sangre, en español."
     : product.summary;
   return {
     title,
@@ -69,14 +69,12 @@ async function ProductBody({
     : product.benefits;
   const includes = spanish
     ? [
-        "Versión del curso en inglés",
-        "Versión del curso en español",
+        "Versión del curso en inglés, con lecciones, evaluaciones y descargas en PDF",
+        "Versión del curso en español, con lecciones, evaluaciones y descargas en PDF",
         "Elección de idioma al abrir el curso",
       ]
     : product.includes;
-  const note = spanish
-    ? "PLACEHOLDER: las lecciones terminadas de HIPAA y OSHA sobre patógenos transmitidos por la sangre aún no están publicadas. No trate las páginas actuales como capacitación terminada."
-    : product.note;
+  const note = product.note;
   const audience = spanish
     ? "Conductores y propietarios-operadores que quieren capacitación a su propio ritmo de HIPAA y OSHA sobre patógenos transmitidos por la sangre, en inglés o en español."
     : product.audience;
@@ -104,7 +102,9 @@ async function ProductBody({
           ) : null}
           {audience ? <p className="mt-3 text-sm leading-6 text-muted">{audience}</p> : null}
           {product.estimatedTime ? (
-            <p className="mt-3 text-sm font-semibold text-navy">Estimated completion time: {product.estimatedTime}</p>
+            <p className="mt-3 text-sm font-semibold text-navy">
+              {spanish ? "Tiempo estimado: unas 2 horas" : `Estimated completion time: ${product.estimatedTime}`}
+            </p>
           ) : null}
 
           <h2 className="mt-8 text-3xl font-semibold text-navy">{spanish ? "Beneficios" : "Benefits"}</h2>
@@ -180,8 +180,13 @@ async function ProductBody({
             ) : (
               <BuyButton
                 slug={product.slug}
-                label={`Buy ${product.shortName} · ${product.priceLabel}`}
+                label={
+                  spanish
+                    ? `Comprar · ${product.priceLabel}`
+                    : `Buy ${product.shortName} · ${product.priceLabel}`
+                }
                 featured={product.hero}
+                lang={spanish ? "es" : "en"}
               />
             )}
           </div>

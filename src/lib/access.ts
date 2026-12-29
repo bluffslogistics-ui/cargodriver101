@@ -2,7 +2,7 @@ import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 import { connection } from "next/server";
 import { sql } from "./db";
-import { grantsFor, type ProductSlug } from "./products";
+import { type ProductSlug } from "./products";
 
 const COOKIE = "cd101_access";
 const MAX_AGE_SECONDS = 60 * 60 * 24 * 180;
@@ -106,28 +106,6 @@ export const accessCookieName = COOKIE;
 
 export function sessionHasAccess(session: AccessSession | null, slug: ProductSlug): boolean {
   return Boolean(session?.grants.includes(slug));
-}
-
-export async function grantsForEmail(email: string): Promise<ProductSlug[]> {
-  if (!email) return [];
-  const rows = await sql<{ product_slug: ProductSlug }>(
-    "select product_slug from purchases where email = $1 and status = $2",
-    [email, "paid"],
-  );
-  const grants = new Set<ProductSlug>();
-  for (const row of rows) {
-    for (const grant of grantsFor(row.product_slug)) grants.add(grant);
-  }
-  return [...grants];
-}
-
-export async function sessionsForEmail(email: string): Promise<string[]> {
-  if (!email) return [];
-  const rows = await sql<{ stripe_session_id: string }>(
-    "select stripe_session_id from purchases where email = $1 and status = $2",
-    [email, "paid"],
-  );
-  return rows.map((row) => row.stripe_session_id);
 }
 
 export function mergeGrants(current: ProductSlug[], extra: ProductSlug[]): ProductSlug[] {
