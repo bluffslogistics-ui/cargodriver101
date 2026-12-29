@@ -26,7 +26,7 @@ Do not rely only on a third-party listing. A listing can be outdated. Confirm on
 Having documents ready makes it easier to respond when a company asks for them. A starting packet may include:
 
 - Driver's license
-- Proof of insurance or a certificate of insurance
+- Proof of insurance
 - Van details: year, make, model, VIN, GVWR, and photos
 - Business name and EIN, if you have them
 - The tax form the company requests, often Form W-9 for an independent contractor

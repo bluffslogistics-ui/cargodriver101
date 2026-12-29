@@ -2,7 +2,7 @@ export const site = {
   name: "CargoDriver101",
   tagline: "Self-paced training for cargo van drivers and owner-operators",
   description:
-    "CargoDriver101 is a training company with self-paced courses for people who want to become cargo van drivers or owner-operators. Each course includes a certificate of completion.",
+    "CargoDriver101 is a training company with self-paced courses for people who want to become cargo van drivers or owner-operators. Start and finish at your own pace.",
   email: "info@cargodriver101.com",
   disclaimer:
     "Results vary. CargoDriver101 does not guarantee work, loads, contracts, or income.",

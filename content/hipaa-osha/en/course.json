@@ -1,0 +1,22 @@
+{
+  "slug": "hipaa-osha",
+  "title": "HIPAA + OSHA Bloodborne Pathogens Training",
+  "summary": "PLACEHOLDER. The finished English lessons are not posted yet.",
+  "language": "en",
+  "placeholder": true,
+  "modules": [
+    {
+      "slug": "placeholder",
+      "title": "PLACEHOLDER — English lessons not posted",
+      "lessons": [
+        {
+          "slug": "placeholder-notice",
+          "title": "PLACEHOLDER — English course files not posted",
+          "file": "placeholder-notice.md",
+          "kind": "lesson"
+        }
+      ]
+    }
+  ],
+  "downloads": []
+}

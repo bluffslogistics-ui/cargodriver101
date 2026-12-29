@@ -15,6 +15,20 @@ function limited(key: string): boolean {
 }
 
 export async function POST(request: Request) {
+  let previewSlug = "";
+  try {
+    const preview = (await request.clone().json()) as { slug?: unknown };
+    previewSlug = typeof preview.slug === "string" ? preview.slug : "";
+  } catch {
+    previewSlug = "";
+  }
+  if (getProduct(previewSlug)?.lessonsReady === false) {
+    return Response.json(
+      { error: "The finished lessons for this course are not posted yet." },
+      { status: 409 },
+    );
+  }
+
   if (!checkoutConfigured()) {
     return Response.json({ error: "Checkout coming soon." }, { status: 503 });
   }
@@ -41,6 +55,12 @@ export async function POST(request: Request) {
   const product = jobListing ? null : getProduct(slug);
   if (!jobListing && !product) {
     return Response.json({ error: "That course is not available." }, { status: 400 });
+  }
+  if (product?.lessonsReady === false) {
+    return Response.json(
+      { error: "The finished lessons for this course are not posted yet." },
+      { status: 409 },
+    );
   }
 
   const stripe = getStripe();

@@ -41,7 +41,7 @@ export default function HomePage() {
                 <li key={item}>• {item}</li>
               ))}
             </ul>
-            <p className="mt-4 text-sm text-orange">One-time payment · Certificate of completion</p>
+            <p className="mt-4 text-sm text-orange">One-time payment · Self-paced</p>
           </aside>
         </div>
       </section>
@@ -90,10 +90,9 @@ export default function HomePage() {
       <section className="mx-auto max-w-6xl px-4 py-12">
         <div className="max-w-2xl">
           <p className="text-sm font-semibold uppercase tracking-[0.16em] text-orange">Courses</p>
-          <h2 className="mt-2 text-4xl font-semibold text-navy">Four ways to start</h2>
+          <h2 className="mt-2 text-4xl font-semibold text-navy">Five ways to start</h2>
           <p className="mt-3 text-muted">
-            Each product is a one-time purchase. Study at your own pace. Each course includes a
-            certificate of completion.
+            Each product is a one-time purchase. Study at your own pace.
           </p>
         </div>
         <div className="mt-8 grid gap-5 md:grid-cols-2">
@@ -111,7 +110,7 @@ export default function HomePage() {
               ["1", "Choose a course", "Pick the list, a focused course, or the Full System."],
               ["2", "Pay once", "Checkout is a single payment for the product you choose."],
               ["3", "Study at your pace", "Open the materials and move through the modules when it suits you."],
-              ["4", "Finish the course", "Complete the modules and receive a certificate of completion."],
+              ["4", "Finish the course", "Complete the modules and see a completion message."],
             ].map(([step, title, copy]) => (
               <div key={step} className="rounded-2xl border border-line bg-cream p-5">
                 <p className="display text-3xl font-semibold text-orange">{step}</p>
@@ -128,8 +127,7 @@ export default function HomePage() {
           <div>
             <h2 className="text-4xl font-semibold text-navy">Questions</h2>
             <p className="mt-3 text-muted">
-              Straight answers about pace, certificates of completion, and what the training does not
-              promise.
+              Straight answers about pace and what the training does not promise.
             </p>
           </div>
           <Faq />

@@ -36,7 +36,7 @@ Keep copies of documents you may be asked to show. Requirements vary, so confirm
 
 - Driver's license
 - Vehicle registration and proof of insurance
-- Certificate of insurance, if a customer or company requires it
+- Proof of insurance, if a customer or company requires it
 - Business documents, such as a W-9, if a company asks for one
 - Any required permits or registration documents
 - Emergency contact information

@@ -4,8 +4,8 @@ const faqs = [
     a: "Yes. You start and finish on your own schedule. There are no live class times.",
   },
   {
-    q: "What do I receive after I finish?",
-    a: "Each course includes a certificate of completion. It confirms that you finished that course.",
+    q: "What happens when I finish a course?",
+    a: "The course ends with a completion message. You can review any lesson again at your own pace.",
   },
   {
     q: "Does CargoDriver101 guarantee work or income?",
@@ -13,11 +13,15 @@ const faqs = [
   },
   {
     q: "Which course should I start with?",
-    a: "The CargoDriver101 Full System is the complete path. It includes the $5 companies list, Quick Start, and Pricing and Profit. Those products are also sold on their own. Buying a lower-priced product does not create a credit toward a higher-priced product.",
+    a: "The CargoDriver101 Full System is the complete path. It includes the $5 companies list, Quick Start, Pricing and Profit, and HIPAA + OSHA Bloodborne Pathogens Training in English and Spanish. Those products are also sold on their own. Buying a lower-priced product does not create a credit toward a higher-priced product.",
   },
   {
     q: "Do I need a commercial license?",
     a: "Requirements depend on the vehicle, the work, and where you operate. The training covers basics to research. It does not replace official rules or advice from the agencies that set them.",
+  },
+  {
+    q: "Can I take HIPAA + OSHA Bloodborne Pathogens Training in Spanish?",
+    a: "Yes. The $39 product includes English and Spanish versions. Choose the language when you open the course. The Full System includes both versions. The finished lesson files are not posted yet.",
   },
   {
     q: "How do I open a course after I buy it?",

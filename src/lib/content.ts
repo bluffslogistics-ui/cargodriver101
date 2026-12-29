@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { getProduct, type ProductSlug } from "./products";
+import { getProduct, type CourseLanguage, type ProductSlug } from "./products";
 
 export type CourseLesson = {
   slug: string;
@@ -27,6 +27,8 @@ export type Course = {
   title: string;
   summary: string;
   estimatedTime?: string;
+  language?: CourseLanguage;
+  placeholder?: boolean;
   modules: CourseModule[];
   downloads: CourseDownload[];
 };
@@ -37,10 +39,20 @@ function safeSegment(value: string): boolean {
   return /^[a-z0-9-]+$/.test(value);
 }
 
-export async function getCourse(slug: string): Promise<Course | null> {
-  "use cache";
+function courseRoot(slug: string, lang: CourseLanguage = "en"): string | null {
   if (!getProduct(slug) || !safeSegment(slug)) return null;
-  const raw = await readFile(path.join(contentRoot, slug, "course.json"), "utf8");
+  if (slug === "hipaa-osha") {
+    if (lang !== "en" && lang !== "es") return null;
+    return path.join(contentRoot, "hipaa-osha", lang);
+  }
+  return path.join(contentRoot, slug);
+}
+
+export async function getCourse(slug: string, lang: CourseLanguage = "en"): Promise<Course | null> {
+  "use cache";
+  const root = courseRoot(slug, lang);
+  if (!root) return null;
+  const raw = await readFile(path.join(root, "course.json"), "utf8");
   return JSON.parse(raw) as Course;
 }
 
@@ -56,24 +68,30 @@ export function courseLessons(course: Course): CourseLesson[] {
   return course.modules.flatMap((courseModule) => courseModule.lessons);
 }
 
-export async function getLessonMarkdown(courseSlug: string, lessonSlug: string): Promise<string | null> {
+export async function getLessonMarkdown(
+  courseSlug: string,
+  lessonSlug: string,
+  lang: CourseLanguage = "en",
+): Promise<string | null> {
   "use cache";
-  const course = await getCourse(courseSlug);
+  const course = await getCourse(courseSlug, lang);
   const lesson = course ? findLesson(course, lessonSlug) : null;
-  if (!course || !lesson || !safeSegment(lessonSlug)) return null;
+  const root = courseRoot(courseSlug, lang);
+  if (!course || !lesson || !root || !safeSegment(lessonSlug)) return null;
   if (lesson.file.includes("..") || lesson.file.includes("/") || lesson.file.includes("\\")) {
     return null;
   }
-  return readFile(path.join(contentRoot, courseSlug, "lessons", lesson.file), "utf8");
+  return readFile(path.join(root, "lessons", lesson.file), "utf8");
 }
 
-export async function getDownload(courseSlug: string, downloadId: string) {
-  const course = await getCourse(courseSlug);
+export async function getDownload(courseSlug: string, downloadId: string, lang: CourseLanguage = "en") {
+  const course = await getCourse(courseSlug, lang);
   const download = course?.downloads.find((item) => item.id === downloadId);
-  if (!course || !download || !safeSegment(downloadId)) return null;
+  const root = courseRoot(courseSlug, lang);
+  if (!course || !download || !root || !safeSegment(downloadId)) return null;
   if (download.file.includes("..") || download.file.includes("/") || download.file.includes("\\")) {
     return null;
   }
-  const body = await readFile(path.join(contentRoot, courseSlug, "downloads", download.file));
+  const body = await readFile(path.join(root, "downloads", download.file));
   return { download, body };
 }

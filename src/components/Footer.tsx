@@ -10,7 +10,7 @@ export function Footer() {
           <Logo light />
           <p className="mt-3 max-w-sm text-sm leading-6 text-white/75">
             A training company with self-paced courses for people who want to become cargo van drivers
-            or owner-operators. Each course includes a certificate of completion.
+            or owner-operators. Start and finish at your own pace.
           </p>
         </div>
         <div className="text-sm">

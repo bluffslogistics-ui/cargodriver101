@@ -35,11 +35,9 @@ Look at:
 
 Quote B has the lowest premium, but it has a higher deductible and a lower cargo limit, and it excludes some theft claims. If a broker requires $100,000 in cargo coverage, only Quote C meets that requirement. The lowest premium is not always the best fit.
 
-### Certificate of insurance
+### Proof of insurance
 
-A **certificate of insurance** is a document that shows proof of coverage. Customers, brokers, carriers, and some facilities may ask for one before you start work. After your policy is active, request a certificate from your insurer or agent. Check that it lists the correct business name, coverage types, limits, and dates.
-
-The phrase "certificate of insurance" is an insurance term. It is different from a certificate of completion for a course.
+Proof of insurance shows coverage. Customers, brokers, carriers, and some facilities may ask for one before you start work. After your policy is active, request proof of insurance from your insurer or agent. Check that it lists the correct business name, coverage types, limits, and dates.
 
 ### Avoid coverage gaps
 
@@ -53,14 +51,14 @@ A lapse in coverage can cause problems with companies you work with and can leav
 
 ### Keep records
 
-Keep copies of policies, certificates, payment receipts, and correspondence with your insurer. Store digital copies where you can access them if a customer asks for proof.
+Keep copies of policies, proof of insurance, payment receipts, and correspondence with your insurer. Store digital copies where you can access them if a customer asks for proof.
 
 ### Key takeaways
 
 - Give each insurer the same information so quotes can be compared fairly.
 - Compare premiums, deductibles, exclusions, limits, and payment terms.
 - The lowest premium may not meet customer requirements or provide the coverage you need.
-- Request a certificate of insurance to show proof of coverage.
+- Request proof of insurance to show coverage.
 - Track renewal dates and avoid coverage lapses.
 
 ---

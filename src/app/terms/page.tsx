@@ -20,9 +20,8 @@ export default function TermsPage() {
           study. You may not resell, share, or republish the materials.
         </p>
         <p>
-          Each course includes a certificate of completion when you finish that course. A certificate
-          of completion confirms that you finished the course. It is not a government license, permit,
-          or endorsement.
+          When you finish a course, the site shows a completion message. Finishing a course is not a
+          government license, permit, or endorsement.
         </p>
         <p>
           The training is educational. It is not legal, tax, insurance, or safety advice. Rules for

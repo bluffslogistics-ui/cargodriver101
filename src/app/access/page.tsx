@@ -31,9 +31,17 @@ async function AccessBody() {
           {owned.map((product) => (
             <li key={product.slug} className="rounded-2xl border border-line bg-white p-5">
               <p className="text-xl font-semibold text-navy">{product.name}</p>
-              <Link href={`/learn/${product.slug}`} className="mt-2 inline-block font-semibold text-orange">
+              <Link
+                href={product.slug === "hipaa-osha" ? "/learn/hipaa-osha?lang=en" : `/learn/${product.slug}`}
+                className="mt-2 inline-block font-semibold text-orange"
+              >
                 Continue
               </Link>
+              {product.slug === "hipaa-osha" ? (
+                <Link href="/learn/hipaa-osha?lang=es" className="mt-2 ml-4 inline-block font-semibold text-orange">
+                  Español
+                </Link>
+              ) : null}
             </li>
           ))}
         </ul>

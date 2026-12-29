@@ -25,7 +25,7 @@ A DBA is a registered business name that is different from your own legal name o
 
 An LLC is created under state law, and the rules differ by state. An LLC is a separate legal entity from its owners. Many small business owners form an LLC because it can help separate personal and business liability, although protection depends on how the business is run and on state law.
 
-- **Setup:** File formation documents with your state, often called articles of organization or a certificate of formation.
+- **Setup:** File formation documents with your state, often called articles of organization or another state formation filing.
 - **Taxes:** By default, a domestic single-member LLC is disregarded for federal income tax purposes unless it elects corporate treatment. That means its income is generally reported on the owner's return, similar to a sole proprietorship.
 - **Ongoing requirements:** Many states require annual or periodic reports and fees.
 - **Cost:** State filing fees and recurring fees vary by state.

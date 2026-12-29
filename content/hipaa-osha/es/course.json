@@ -1,0 +1,22 @@
+{
+  "slug": "hipaa-osha",
+  "title": "Capacitación HIPAA + OSHA sobre patógenos transmitidos por la sangre",
+  "summary": "PLACEHOLDER. Las lecciones terminadas en español aún no están publicadas.",
+  "language": "es",
+  "placeholder": true,
+  "modules": [
+    {
+      "slug": "placeholder",
+      "title": "PLACEHOLDER — Lecciones en español no publicadas",
+      "lessons": [
+        {
+          "slug": "placeholder-notice",
+          "title": "PLACEHOLDER — Archivos del curso en español no publicados",
+          "file": "placeholder-notice.md",
+          "kind": "lesson"
+        }
+      ]
+    }
+  ],
+  "downloads": []
+}

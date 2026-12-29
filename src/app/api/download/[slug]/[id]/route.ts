@@ -15,10 +15,11 @@ function contentTypeFor(filename: string): string {
 }
 
 export async function GET(
-  _request: Request,
+  request: Request,
   context: { params: Promise<{ slug: string; id: string }> },
 ) {
   const { slug, id } = await context.params;
+  const lang = new URL(request.url).searchParams.get("lang") === "es" ? "es" : "en";
   const product = getProduct(slug);
   if (!product) return new Response("Not found", { status: 404 });
 
@@ -27,7 +28,7 @@ export async function GET(
     return new Response("Purchase required", { status: 403 });
   }
 
-  const file = await getDownload(slug, id);
+  const file = await getDownload(slug, id, lang);
   if (!file) return new Response("Not found", { status: 404 });
 
   return new Response(new Uint8Array(file.body), {

@@ -5,10 +5,8 @@ const roots = ["src", "content", "README.md"];
 const banned = [
   /\bcertified\b/i,
   /\bcertification\b/i,
+  /\bcertificate\b/i,
   /medcourier/i,
-  /\bhipaa\b/i,
-  /\bosha\b/i,
-  /bloodborne/i,
 ];
 
 async function walk(target) {

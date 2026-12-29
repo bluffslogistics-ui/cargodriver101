@@ -1,9 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { BuyButton } from "@/components/BuyButton";
+import { LanguageToggle } from "@/components/LanguageToggle";
 import { getCourse } from "@/lib/content";
-import { getProduct, noUpgradeCredit, productFooter, products } from "@/lib/products";
+import {
+  getProduct,
+  noUpgradeCredit,
+  parseCourseLanguage,
+  productFooter,
+  products,
+} from "@/lib/products";
 
 export function generateStaticParams() {
   return products.map((product) => ({ slug: product.slug }));
@@ -11,45 +19,97 @@ export function generateStaticParams() {
 
 export async function generateMetadata({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ lang?: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  const { lang: langParam } = await searchParams;
   const product = getProduct(slug);
   if (!product) return { title: "Course" };
+  const spanish = Boolean(product.languages && parseCourseLanguage(langParam) === "es");
+  const title = spanish
+    ? "Capacitación HIPAA + OSHA sobre patógenos transmitidos por la sangre"
+    : product.name;
+  const description = spanish
+    ? "PLACEHOLDER. Las lecciones terminadas en español aún no están publicadas."
+    : product.summary;
   return {
-    title: product.name,
-    description: product.summary,
+    title,
+    description,
     openGraph: {
-      title: product.name,
-      description: product.summary,
+      title,
+      description,
     },
   };
 }
 
-export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
+async function ProductBody({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<{ lang?: string }>;
+}) {
   const { slug } = await params;
+  const { lang: langParam } = await searchParams;
+  const lang = parseCourseLanguage(langParam);
   const product = getProduct(slug);
   if (!product) notFound();
-  const course = await getCourse(slug);
+  const course = await getCourse(slug, lang);
+  const spanish = Boolean(product.languages && lang === "es");
+  const benefits = spanish
+    ? [
+        "Una compra de $39 incluye las versiones en inglés y en español",
+        "Elija inglés o español al abrir el curso",
+        "A su propio ritmo: empiece y termine cuando quiera",
+        "Incluido en el Full System de $99 en ambos idiomas",
+      ]
+    : product.benefits;
+  const includes = spanish
+    ? [
+        "Versión del curso en inglés",
+        "Versión del curso en español",
+        "Elección de idioma al abrir el curso",
+      ]
+    : product.includes;
+  const note = spanish
+    ? "PLACEHOLDER: las lecciones terminadas de HIPAA y OSHA sobre patógenos transmitidos por la sangre aún no están publicadas. No trate las páginas actuales como capacitación terminada."
+    : product.note;
+  const audience = spanish
+    ? "Conductores y propietarios-operadores que quieren capacitación a su propio ritmo de HIPAA y OSHA sobre patógenos transmitidos por la sangre, en inglés o en español."
+    : product.audience;
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12">
       <p className="text-sm font-semibold uppercase tracking-[0.16em] text-orange">
-        {product.hero ? "Hero course" : "Self-paced course"}
+        {product.hero ? "Hero course" : spanish ? "Curso a su propio ritmo" : "Self-paced course"}
       </p>
       <div className="mt-3 grid gap-8 md:grid-cols-[1.2fr_0.8fr]">
         <div>
-          <h1 className="text-5xl font-semibold text-navy">{product.name}</h1>
-          <p className="mt-4 text-lg leading-8 text-muted">{product.description}</p>
-          {product.audience ? <p className="mt-3 text-sm leading-6 text-muted">{product.audience}</p> : null}
+          <h1 className="text-5xl font-semibold text-navy">
+            {product.languages && course ? course.title : product.name}
+          </h1>
+          {product.languages ? <LanguageToggle basePath={`/products/${product.slug}`} lang={lang} /> : null}
+          <p className="mt-4 text-lg leading-8 text-muted">
+            {product.languages && course ? course.summary : product.description}
+          </p>
+          {product.lessonsReady === false ? (
+            <p className="mt-4 rounded-2xl border border-orange/30 bg-white p-4 text-sm leading-6 text-navy">
+              {lang === "es"
+                ? "PLACEHOLDER. Las lecciones terminadas aún no están publicadas. Esta página no es la capacitación terminada."
+                : "PLACEHOLDER. The finished lessons are not posted yet. This listing is not the finished training."}
+            </p>
+          ) : null}
+          {audience ? <p className="mt-3 text-sm leading-6 text-muted">{audience}</p> : null}
           {product.estimatedTime ? (
             <p className="mt-3 text-sm font-semibold text-navy">Estimated completion time: {product.estimatedTime}</p>
           ) : null}
 
-          <h2 className="mt-8 text-3xl font-semibold text-navy">Benefits</h2>
+          <h2 className="mt-8 text-3xl font-semibold text-navy">{spanish ? "Beneficios" : "Benefits"}</h2>
           <ul className="mt-4 space-y-2">
-            {product.benefits.map((item) => (
+            {benefits.map((item) => (
               <li key={item} className="flex gap-3 text-ink">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-orange" />
                 <span>{item}</span>
@@ -59,12 +119,12 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
           {course ? (
             <section className="mt-8">
-              <h2 className="text-3xl font-semibold text-navy">Curriculum</h2>
+              <h2 className="text-3xl font-semibold text-navy">{spanish ? "Contenido" : "Curriculum"}</h2>
               <div className="mt-4 space-y-4">
                 {course.modules.map((courseModule, index) => (
                   <div key={courseModule.slug} className="rounded-2xl border border-line bg-white p-4">
                     <h3 className="text-xl font-semibold text-navy">
-                      Module {index + 1}: {courseModule.title}
+                      {spanish ? "Módulo" : "Module"} {index + 1}: {courseModule.title}
                     </h3>
                     <ul className="mt-2 space-y-1 text-sm text-muted">
                       {courseModule.lessons.map((lesson) => (
@@ -77,35 +137,73 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             </section>
           ) : null}
 
-          <h2 className="mt-8 text-3xl font-semibold text-navy">What is included</h2>
+          <h2 className="mt-8 text-3xl font-semibold text-navy">
+            {spanish ? "Qué incluye" : "What is included"}
+          </h2>
           <ul className="mt-4 space-y-2">
-            {product.includes.map((item) => (
+            {includes.map((item) => (
               <li key={item} className="flex gap-3 text-ink">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-orange" />
                 <span>{item}</span>
               </li>
             ))}
           </ul>
-          {product.note ? <p className="mt-4 text-sm leading-6 text-muted">{product.note}</p> : null}
-          <p className="mt-6 text-sm leading-6 text-muted">{noUpgradeCredit}</p>
-          <p className="mt-6 text-sm leading-6 text-muted">{productFooter}</p>
+          {note ? <p className="mt-4 text-sm leading-6 text-muted">{note}</p> : null}
+          <p className="mt-6 text-sm leading-6 text-muted">
+            {spanish
+              ? "Cada producto se vende por separado. Comprar un producto de menor precio no genera un crédito para un producto de mayor precio."
+              : noUpgradeCredit}
+          </p>
+          <p className="mt-6 text-sm leading-6 text-muted">
+            {spanish
+              ? "CargoDriver101 es una empresa de capacitación. Los cursos son educativos y a su propio ritmo. CargoDriver101 solo ofrece educación y no proporciona trabajos, cargas ni contratos."
+              : productFooter}
+          </p>
         </div>
         <aside className="h-fit rounded-2xl border border-line bg-white p-6 shadow-sm">
-          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-orange">One-time payment</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-orange">
+            {spanish ? "Pago único" : "One-time payment"}
+          </p>
           <p className="display mt-2 text-5xl font-semibold text-navy">{product.priceLabel}</p>
-          <p className="mt-2 text-sm text-muted">Self-paced · Certificate of completion</p>
+          <p className="mt-2 text-sm text-muted">
+            {spanish
+              ? "A su propio ritmo · Empiece y termine cuando quiera"
+              : "Self-paced · Start and finish at your own pace"}
+          </p>
           <div className="mt-5">
-            <BuyButton
-              slug={product.slug}
-              label={`Buy ${product.shortName} · ${product.priceLabel}`}
-              featured={product.hero}
-            />
+            {product.lessonsReady === false ? (
+              <p className="text-sm leading-6 text-muted">
+                {spanish
+                  ? "El pago de este curso permanece cerrado hasta que se publiquen las lecciones terminadas en inglés y en español."
+                  : "Checkout for this course stays closed until the finished English and Spanish lessons are posted."}
+              </p>
+            ) : (
+              <BuyButton
+                slug={product.slug}
+                label={`Buy ${product.shortName} · ${product.priceLabel}`}
+                featured={product.hero}
+              />
+            )}
           </div>
           <Link href="/courses" className="mt-4 inline-block text-sm font-semibold text-navy">
-            Compare all courses
+            {spanish ? "Comparar todos los cursos" : "Compare all courses"}
           </Link>
         </aside>
       </div>
     </div>
+  );
+}
+
+export default function ProductPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<{ lang?: string }>;
+}) {
+  return (
+    <Suspense fallback={<div className="mx-auto max-w-6xl px-4 py-12 text-muted">Opening course…</div>}>
+      <ProductBody params={params} searchParams={searchParams} />
+    </Suspense>
   );
 }

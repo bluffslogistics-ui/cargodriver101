@@ -16,7 +16,7 @@ export default function AboutPage() {
         <p>
           CargoDriver101 is a training company for people who want to become cargo van drivers or
           owner-operators. The courses are self-paced. Students start and finish on their own
-          schedule, and each course includes a certificate of completion.
+          schedule.
         </p>
         <p>
           When the QuickCourier founders started, there was no roadmap for pricing loads, finding
@@ -27,7 +27,8 @@ export default function AboutPage() {
         <p>
           CargoDriver101 is everything they wish they had on day one. The courses cover choosing a
           van, business setup basics, pricing, expense tracking, finding work to pitch, cargo
-          handling, and customer service. They are educational materials. They do not guarantee work,
+          handling, customer service, and HIPAA + OSHA bloodborne pathogens training in English and
+          Spanish. They are educational materials. They do not guarantee work,
           loads, contracts, or income.
         </p>
       </div>

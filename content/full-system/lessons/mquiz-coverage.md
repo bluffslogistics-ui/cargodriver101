@@ -10,7 +10,7 @@
 - A. Collision coverage
 - B. Cargo coverage
 - C. General liability
-- D. A certificate of insurance
+- D. A proof-of-insurance document
 
 **3. Your van is stolen from a parking lot overnight. Which coverage is most likely to apply to the van itself?**
 - A. Comprehensive coverage

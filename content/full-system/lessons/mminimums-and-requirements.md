@@ -30,7 +30,7 @@ Before agreeing to work with a company, ask:
 1. What liability limit is required?
 2. Is cargo insurance required, and what limit?
 3. Is general liability required?
-4. Must the company be named as an additional insured or certificate holder?
+4. Must the company be named as an additional insured or named on the proof of insurance?
 5. Are there requirements for specific cargo, such as high-value goods?
 
 Get these requirements in writing. Then ask your insurer whether your policy meets them.

@@ -2,7 +2,10 @@ export type ProductSlug =
   | "companies-list"
   | "quick-start"
   | "pricing-profit"
+  | "hipaa-osha"
   | "full-system";
+
+export type CourseLanguage = "en" | "es";
 
 export type Product = {
   slug: ProductSlug;
@@ -19,10 +22,12 @@ export type Product = {
   audience?: string;
   hero?: boolean;
   grants: ProductSlug[];
+  languages?: CourseLanguage[];
+  lessonsReady?: boolean;
 };
 
 export const productFooter =
-  "CargoDriver101 is a training company. Our courses are educational and self-paced. Course completion provides a certificate of completion. CargoDriver101 provides education only and does not provide jobs, loads, or contracts.";
+  "CargoDriver101 is a training company. Our courses are educational and self-paced. CargoDriver101 provides education only and does not provide jobs, loads, or contracts.";
 
 export const noUpgradeCredit =
   "Each product is sold on its own. Buying a lower-priced product does not create a credit toward a higher-priced product.";
@@ -49,7 +54,6 @@ export const products: Product[] = [
       "Downloadable list of 100 cargo van companies and load sources, in Excel and PDF",
       "Links and application details",
       "Coverage areas and notes",
-      "Certificate of completion",
     ],
     note: "Inclusion in the list does not mean a company is currently hiring or has work available.",
     grants: ["companies-list"],
@@ -63,7 +67,7 @@ export const products: Product[] = [
     summary:
       "A step-by-step plan for choosing a van, setting up the business, understanding commercial insurance, and planning startup costs.",
     description:
-      "Get ready to start your own cargo van business with a clear, step-by-step plan. Cargo Van Quick Start covers choosing a van, setting up your business, understanding commercial insurance, and planning your startup costs. Work through the self-paced lessons whenever it suits you and earn a certificate of completion.",
+      "Get ready to start your own cargo van business with a clear, step-by-step plan. Cargo Van Quick Start covers choosing a van, setting up your business, understanding commercial insurance, and planning your startup costs. Work through the self-paced lessons whenever it suits you.",
     benefits: [
       "Compare van types and know what to check before buying or leasing",
       "Understand the basics of forming an LLC, getting an EIN, and separating business finances",
@@ -74,7 +78,6 @@ export const products: Product[] = [
     includes: [
       "5 modules covering cargo van work, choosing a van, business setup, insurance, and a startup plan",
       "30-day startup checklist (PDF)",
-      "Certificate of completion",
     ],
     estimatedTime: "About 3 hours",
     audience:
@@ -102,12 +105,39 @@ export const products: Product[] = [
       "5 modules on cost per mile, trip costs, quoting, expense tracking, and 1099 taxes",
       "Expense and mileage tracker spreadsheet (Excel)",
       "Cost per mile and quote calculator (Excel)",
-      "Certificate of completion",
     ],
     estimatedTime: "About 4 hours",
     audience:
       "New and working cargo van drivers who want to understand their numbers and price their services with a clear method.",
     grants: ["pricing-profit"],
+  },
+  {
+    slug: "hipaa-osha",
+    name: "HIPAA + OSHA Bloodborne Pathogens Training",
+    shortName: "HIPAA + OSHA Training",
+    priceCents: 3900,
+    priceLabel: "$39",
+    summary:
+      "Self-paced HIPAA and OSHA bloodborne pathogens training in English and Spanish. The buyer picks the language.",
+    description:
+      "HIPAA + OSHA Bloodborne Pathogens Training is a self-paced course offered in English and Spanish. Choose the language when you open the course. The finished lesson files are not posted yet. This page is the product listing and language choice, not the finished training.",
+    benefits: [
+      "One $39 purchase covers the English and Spanish versions",
+      "Pick English or Spanish when you open the course",
+      "Self-paced: start and finish at your own pace",
+      "Included in the $99 Full System in both languages",
+    ],
+    includes: [
+      "English course version",
+      "Spanish course version",
+      "Language choice when you open the course",
+    ],
+    note: "PLACEHOLDER: the finished HIPAA and OSHA bloodborne pathogens lessons are not posted yet. Do not treat the current lesson pages as finished training.",
+    audience:
+      "Drivers and owner-operators who want self-paced HIPAA and OSHA bloodborne pathogens training in English or Spanish.",
+    languages: ["en", "es"],
+    lessonsReady: false,
+    grants: ["hipaa-osha"],
   },
   {
     slug: "full-system",
@@ -116,9 +146,9 @@ export const products: Product[] = [
     priceCents: 9900,
     priceLabel: "$99",
     summary:
-      "The complete path from startup to daily deliveries, including Quick Start, Pricing and Profit, and the 100 Companies and Load Sources List.",
+      "The complete path from startup to daily deliveries, including Quick Start, Pricing and Profit, the 100 Companies and Load Sources List, and HIPAA + OSHA Bloodborne Pathogens Training in English and Spanish.",
     description:
-      "The CargoDriver101 Full System takes you from setting up a cargo van business to managing daily deliveries. It includes the 100 Cargo Van Companies and Load Sources List, everything in Cargo Van Quick Start, and everything in Pricing and Profit for Van Drivers, plus lessons on finding and pitching work, securing cargo, DOT basics, and customer service. Complete the entire course at your own pace and receive a certificate of completion.",
+      "The CargoDriver101 Full System takes you from setting up a cargo van business to managing daily deliveries. It includes the 100 Cargo Van Companies and Load Sources List, everything in Cargo Van Quick Start, everything in Pricing and Profit for Van Drivers, and HIPAA + OSHA Bloodborne Pathogens Training in English and Spanish, plus lessons on finding and pitching work, securing cargo, DOT basics, and customer service. Complete the entire course at your own pace.",
     benefits: [
       "The 100 Cargo Van Companies and Load Sources List",
       "Everything from Cargo Van Quick Start and Pricing and Profit, including the expense tracker spreadsheet",
@@ -126,6 +156,7 @@ export const products: Product[] = [
       "Lessons on cargo securement, safe handling, and preventing damage",
       "Clear explanations of USDOT numbers, interstate and intrastate work, and hours-of-service basics",
       "Ready-to-use templates for rate sheets, invoices, bills of lading, and proof of delivery",
+      "HIPAA + OSHA Bloodborne Pathogens Training in English and Spanish",
     ],
     includes: [
       "100 Cargo Van Companies and Load Sources List, in Excel and PDF",
@@ -134,14 +165,14 @@ export const products: Product[] = [
       "Rate sheet template, in Word and PDF",
       "Invoice template, in Word and PDF",
       "Bill of lading and proof of delivery template, in Word and PDF",
-      "Certificate of completion",
+      "HIPAA + OSHA Bloodborne Pathogens Training, English and Spanish versions",
     ],
     note: "Inclusion in the list does not mean a company is currently hiring or has work available.",
     estimatedTime: "About 12 hours",
     audience:
       "Beginners who want one complete path from startup to daily operations, and current drivers who want to strengthen pricing, sales, and operating practices.",
     hero: true,
-    grants: ["full-system", "companies-list", "quick-start", "pricing-profit"],
+    grants: ["full-system", "companies-list", "quick-start", "pricing-profit", "hipaa-osha"],
   },
 ];
 
@@ -155,4 +186,14 @@ export function formatPrice(cents: number): string {
 
 export function grantsFor(slug: ProductSlug): ProductSlug[] {
   return getProduct(slug)?.grants ?? [];
+}
+
+export function parseCourseLanguage(value: string | string[] | undefined): CourseLanguage {
+  const raw = Array.isArray(value) ? value[0] : value;
+  return raw === "es" ? "es" : "en";
+}
+
+export function courseHref(slug: string, lang?: CourseLanguage): string {
+  if (slug === "hipaa-osha") return `/learn/hipaa-osha?lang=${lang ?? "en"}`;
+  return `/learn/${slug}`;
 }
