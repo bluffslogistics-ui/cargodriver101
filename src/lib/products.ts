@@ -100,8 +100,8 @@ export const products: Product[] = [
     ],
     includes: [
       "5 modules on cost per mile, trip costs, quoting, expense tracking, and 1099 taxes",
-      "Expense and mileage tracker spreadsheet",
-      "Cost per mile and quote calculator",
+      "Expense and mileage tracker spreadsheet (Excel)",
+      "Cost per mile and quote calculator (Excel)",
       "Certificate of completion",
     ],
     estimatedTime: "About 4 hours",

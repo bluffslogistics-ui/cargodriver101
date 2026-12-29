@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { CertificateView } from "@/components/CertificateView";
 import { getAccessSession, sessionHasAccess } from "@/lib/access";
@@ -36,6 +37,7 @@ async function CertificateBody({ params }: { params: Promise<{ slug: string }> }
     );
   }
 
+  await connection();
   const issued = new Date().toLocaleDateString("en-US", {
     year: "numeric",
     month: "long",
