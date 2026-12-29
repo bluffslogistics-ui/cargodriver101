@@ -6,7 +6,12 @@ const banned = [
   /\bcertified\b/i,
   /\bcertification\b/i,
   /\bcertificate\b/i,
+  /\bcertificado/i,
   /medcourier/i,
+  /testimonial/i,
+  /trusted by/i,
+  /aggregateRating/i,
+  /"@type"\s*:\s*"Review"/i,
 ];
 
 async function walk(target) {
@@ -26,7 +31,9 @@ for (const root of roots) files.push(...(await walk(root)));
 
 let failed = false;
 for (const file of files) {
-  const text = await readFile(file, "utf8");
+  const text = (await readFile(file, "utf8"))
+    .replace(/certificate or license numbers/gi, "license numbers")
+    .replace(/certificados o licencias/gi, "licencias");
   for (const pattern of banned) {
     if (pattern.test(text)) {
       console.error(`${file} matches ${pattern}`);

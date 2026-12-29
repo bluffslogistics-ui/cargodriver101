@@ -35,11 +35,11 @@ After payment, `/thank-you` verifies the Checkout Session, opens the purchased c
 
 ## Course files
 
-Lessons, quizzes, and downloads live in `content/<course-slug>/`. Each lesson is a markdown file listed in `course.json`. The Full System reuses the Quick Start modules as modules 1–5 and the Pricing and Profit modules as modules 7–11. HIPAA + OSHA Bloodborne Pathogens Training lives in `content/hipaa-osha/en/` and `content/hipaa-osha/es/`. Until the finished files arrive, those folders hold clearly marked placeholders, and checkout for that $39 product stays closed. Do not put paid course files in `public/`.
+Lessons, quizzes, and downloads live in `content/<course-slug>/`. Each lesson is a markdown file listed in `course.json`. The Full System reuses the Quick Start modules as modules 1–5 and the Pricing and Profit modules as modules 7–11. HIPAA + OSHA Bloodborne Pathogens Training lives in `content/hipaa-osha/en/` and `content/hipaa-osha/es/`. Do not put paid course files in `public/`.
 
 ## Job board
 
-Seed listings are third-party openings with source links. They expire 30 days after they are posted. Paid listings stay pending until an admin approves them. Admin access uses `CARGODRIVER101_ADMIN_TOKEN`.
+The job board starts with no preloaded openings. Any sample listing is labeled as a sample listing and is not a current opening. Paid listings stay pending until an admin approves them. Admin access uses `CARGODRIVER101_ADMIN_TOKEN`.
 
 ## Copy rules
 

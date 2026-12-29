@@ -42,7 +42,7 @@ export const products: Product[] = [
     summary:
       "A directory of 100 courier companies, expedite carriers, last-mile delivery programs, and load boards, with links and application details in one place.",
     description:
-      "Looking for places to start your search for cargo van work? This directory brings together 100 courier companies, expedite carriers, last-mile delivery programs, and load boards, with links and application details in one place. Save time searching by seeing coverage areas and signup steps side by side.",
+      "Looking for places to start your search for cargo van work? This directory brings together 100 courier companies, expedite carriers, last-mile delivery programs, and load boards, with links and application details in one place. Coverage areas and signup steps are listed side by side.",
     benefits: [
       "100 companies and load sources collected in one easy-to-use list",
       "A mix of national platforms and regional businesses",
@@ -120,7 +120,7 @@ export const products: Product[] = [
     summary:
       "Self-paced HIPAA and OSHA bloodborne pathogens training in English and Spanish. The buyer picks the language.",
     description:
-      "HIPAA + OSHA Bloodborne Pathogens Training is a self-paced course offered in English and Spanish. Choose the language when you open the course. The finished lesson files are not posted yet. This page is the product listing and language choice, not the finished training.",
+      "HIPAA + OSHA Bloodborne Pathogens Training is a self-paced course offered in English and Spanish. Choose the language when you open the course. The course covers HIPAA privacy basics, OSHA bloodborne pathogens, specimen transport safety, and fill-in forms.",
     benefits: [
       "One $39 purchase covers the English and Spanish versions",
       "Pick English or Spanish when you open the course",
@@ -128,15 +128,14 @@ export const products: Product[] = [
       "Included in the $99 Full System in both languages",
     ],
     includes: [
-      "English course version",
-      "Spanish course version",
+      "English course version with lessons, knowledge checks, and PDF downloads",
+      "Spanish course version with lessons, knowledge checks, and PDF downloads",
       "Language choice when you open the course",
     ],
-    note: "PLACEHOLDER: the finished HIPAA and OSHA bloodborne pathogens lessons are not posted yet. Do not treat the current lesson pages as finished training.",
+    estimatedTime: "About 2 hours",
     audience:
       "Drivers and owner-operators who want self-paced HIPAA and OSHA bloodborne pathogens training in English or Spanish.",
     languages: ["en", "es"],
-    lessonsReady: false,
     grants: ["hipaa-osha"],
   },
   {

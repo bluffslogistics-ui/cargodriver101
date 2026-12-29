@@ -1,7 +1,7 @@
 import type Stripe from "stripe";
 import { sql } from "./db";
 import { getProduct, grantsFor, type ProductSlug } from "./products";
-import { createAccessToken, grantsForEmail, mergeGrants, sessionsForEmail } from "./access";
+import { createAccessToken, mergeGrants, type AccessSession } from "./access";
 import { accessPathForSession } from "./access-links";
 import { jobListingPriceCents, recordJobPayment } from "./jobs";
 
@@ -18,7 +18,10 @@ export function isJobListingSession(session: Stripe.Checkout.Session): boolean {
   return session.metadata?.product_slug === "job-listing";
 }
 
-export async function fulfillCheckoutSession(session: Stripe.Checkout.Session): Promise<FulfillmentResult> {
+export async function fulfillCheckoutSession(
+  session: Stripe.Checkout.Session,
+  existing: AccessSession | null = null,
+): Promise<FulfillmentResult> {
   const email = session.customer_details?.email ?? session.customer_email ?? "";
   const paid = session.payment_status === "paid" && session.status === "complete";
 
@@ -59,8 +62,8 @@ export async function fulfillCheckoutSession(session: Stripe.Checkout.Session): 
     ],
   );
 
-  const grants = mergeGrants(await grantsForEmail(email), grantsFor(product.slug));
-  const sessions = [...new Set([...(await sessionsForEmail(email)), session.id])];
+  const grants = mergeGrants(existing?.grants ?? [], grantsFor(product.slug));
+  const sessions = [...new Set([...(existing?.sessions ?? []), session.id])];
   const token = await createAccessToken(email, grants, sessions);
   const accessPath = await accessPathForSession(session.id);
   return { paid: true, productSlug: product.slug, email, token, accessPath, jobListing: false };

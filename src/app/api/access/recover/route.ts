@@ -1,6 +1,6 @@
 import { accessPathForSession, absoluteAccessUrl } from "@/lib/access-links";
 import { emailConfigured, sendAccessEmail } from "@/lib/email";
-import { publicOrigin } from "@/lib/origin";
+import { trustedEmailOrigin } from "@/lib/origin";
 import { getProduct } from "@/lib/products";
 import { paidCoursePurchasesForEmail } from "@/lib/purchases";
 import { checkoutConfigured } from "@/lib/stripe";
@@ -34,7 +34,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const origin = publicOrigin(request);
+  const origin = trustedEmailOrigin(request);
   if (!origin) {
     return Response.json({ error: "The access email could not be sent from this page." }, { status: 400 });
   }

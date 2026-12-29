@@ -1,22 +1,143 @@
 {
   "slug": "hipaa-osha",
   "title": "Capacitación HIPAA + OSHA sobre patógenos transmitidos por la sangre",
-  "summary": "PLACEHOLDER. Las lecciones terminadas en español aún no están publicadas.",
+  "summary": "Capacitación a su propio ritmo de HIPAA y OSHA sobre patógenos transmitidos por la sangre, en español.",
   "language": "es",
-  "placeholder": true,
+  "placeholder": false,
   "modules": [
     {
-      "slug": "placeholder",
-      "title": "PLACEHOLDER — Lecciones en español no publicadas",
+      "slug": "start",
+      "title": "Comience aquí",
       "lessons": [
         {
-          "slug": "placeholder-notice",
-          "title": "PLACEHOLDER — Archivos del curso en español no publicados",
-          "file": "placeholder-notice.md",
+          "slug": "start-here",
+          "title": "Comience aquí",
+          "file": "start-here.md",
+          "kind": "lesson"
+        }
+      ]
+    },
+    {
+      "slug": "hipaa",
+      "title": "Capacitación HIPAA",
+      "lessons": [
+        {
+          "slug": "hipaa-guide",
+          "title": "Guía de capacitación HIPAA",
+          "file": "hipaa-training-guide.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "hipaa-card",
+          "title": "Tarjeta de referencia rápida HIPAA",
+          "file": "hipaa-quick-reference-card.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "quiz-hipaa",
+          "title": "Evaluación — HIPAA",
+          "file": "quiz-hipaa.md",
+          "kind": "quiz"
+        }
+      ]
+    },
+    {
+      "slug": "osha",
+      "title": "OSHA: patógenos transmitidos por la sangre",
+      "lessons": [
+        {
+          "slug": "osha-guide",
+          "title": "Guía OSHA de patógenos transmitidos por la sangre",
+          "file": "osha-bbp-guide.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "quiz-osha",
+          "title": "Evaluación — OSHA",
+          "file": "quiz-osha-bbp.md",
+          "kind": "quiz"
+        }
+      ]
+    },
+    {
+      "slug": "specimen",
+      "title": "Transporte y seguridad de muestras",
+      "lessons": [
+        {
+          "slug": "specimen-guide",
+          "title": "Transporte y seguridad de muestras",
+          "file": "specimen-transport-safety.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "quiz-specimen",
+          "title": "Evaluación — Transporte de muestras",
+          "file": "quiz-specimen-transport.md",
+          "kind": "quiz"
+        }
+      ]
+    },
+    {
+      "slug": "forms",
+      "title": "Formularios y plantillas",
+      "lessons": [
+        {
+          "slug": "exposure-plan",
+          "title": "Plantilla del plan de control de exposición",
+          "file": "exposure-control-plan-template.md",
+          "kind": "lesson"
+        },
+        {
+          "slug": "incident-form",
+          "title": "Formulario de reporte de incidentes",
+          "file": "incident-report-form.md",
           "kind": "lesson"
         }
       ]
     }
   ],
-  "downloads": []
+  "downloads": [
+    {
+      "id": "start-here",
+      "title": "Comience aquí (PDF)",
+      "file": "es-comience-aqui.pdf",
+      "filename": "es-comience-aqui.pdf"
+    },
+    {
+      "id": "hipaa-guide",
+      "title": "Guía de capacitación HIPAA (PDF)",
+      "file": "es-guia-hipaa-capacitacion.pdf",
+      "filename": "es-guia-hipaa-capacitacion.pdf"
+    },
+    {
+      "id": "hipaa-card",
+      "title": "Tarjeta de referencia rápida HIPAA (PDF)",
+      "file": "es-tarjeta-referencia-rapida-hipaa.pdf",
+      "filename": "es-tarjeta-referencia-rapida-hipaa.pdf"
+    },
+    {
+      "id": "osha-guide",
+      "title": "Guía OSHA de patógenos transmitidos por la sangre (PDF)",
+      "file": "es-guia-osha-patogenos.pdf",
+      "filename": "es-guia-osha-patogenos.pdf"
+    },
+    {
+      "id": "specimen-guide",
+      "title": "Guía de transporte y seguridad de muestras (PDF)",
+      "file": "es-transporte-muestras-seguridad.pdf",
+      "filename": "es-transporte-muestras-seguridad.pdf"
+    },
+    {
+      "id": "exposure-plan",
+      "title": "Plantilla del plan de control de exposición (PDF)",
+      "file": "es-plan-control-exposicion-plantilla.pdf",
+      "filename": "es-plan-control-exposicion-plantilla.pdf"
+    },
+    {
+      "id": "incident-form",
+      "title": "Formulario de reporte de incidentes (PDF)",
+      "file": "es-formulario-reporte-incidentes.pdf",
+      "filename": "es-formulario-reporte-incidentes.pdf"
+    }
+  ]
 }
