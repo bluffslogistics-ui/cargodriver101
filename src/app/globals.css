@@ -85,6 +85,43 @@ h3,
   color: var(--navy);
 }
 
+.prose-course table {
+  width: 100%;
+  margin: 1rem 0;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.prose-course th,
+.prose-course td {
+  border: 1px solid var(--line);
+  padding: 0.5rem 0.65rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose-course th {
+  background: #fff;
+  color: var(--navy);
+}
+
+.prose-course a {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+@media print {
+  header,
+  footer,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+  }
+}
+
 .road-grid {
   background-image:
     linear-gradient(90deg, rgba(241, 90, 34, 0.18) 0 8px, transparent 8px),

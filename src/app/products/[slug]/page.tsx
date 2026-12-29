@@ -87,15 +87,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             ))}
           </ul>
           {product.note ? <p className="mt-4 text-sm leading-6 text-muted">{product.note}</p> : null}
-          {course?.downloads.length ? (
-            <p className="mt-3 text-sm leading-6 text-muted">
-              Downloads are placeholders until the finished files are added.
-            </p>
-          ) : null}
           <p className="mt-6 text-sm leading-6 text-muted">{noUpgradeCredit}</p>
-          <p className="mt-3 text-sm leading-6 text-muted">
-            Lesson files are placeholders until the full lessons are added.
-          </p>
           <p className="mt-6 text-sm leading-6 text-muted">{productFooter}</p>
         </div>
         <aside className="h-fit rounded-2xl border border-line bg-white p-6 shadow-sm">

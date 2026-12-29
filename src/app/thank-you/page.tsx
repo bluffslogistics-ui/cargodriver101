@@ -22,7 +22,7 @@ async function ThankYouBody({
     return (
       <Status
         title="Thank you"
-        copy="If you just paid, open the link from your checkout receipt. You can also restore access from My courses."
+        copy="If you just paid, open the link from your checkout receipt. You can also use Get back into my course."
       />
     );
   }
@@ -68,8 +68,8 @@ async function ThankYouBody({
       <p className="text-sm font-semibold uppercase tracking-[0.16em] text-orange">Thank you</p>
       <h1 className="mt-2 text-5xl font-semibold text-navy">Your purchase is confirmed</h1>
       <p className="mt-4 text-lg leading-8 text-muted">
-        {product.name} is ready. This page verifies the checkout session, then opens access in this
-        browser.
+        {product.name} is ready. This page verifies the checkout session, opens the course, and
+        shows a permanent access link you can bookmark.
       </p>
       <AccessClaim sessionId={sessionId} productSlug={product.slug} />
     </div>

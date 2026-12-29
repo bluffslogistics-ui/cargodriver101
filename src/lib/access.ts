@@ -11,7 +11,12 @@ export type AccessSession = {
   email: string;
   grants: ProductSlug[];
   exp: number;
+  sessions?: string[];
 };
+
+export async function accessSigningKey(): Promise<string> {
+  return signingKey();
+}
 
 async function signingKey(): Promise<string> {
   const existing = await sql<{ value: string }>(
@@ -46,12 +51,17 @@ function safeEqual(a: string, b: string): boolean {
   return timingSafeEqual(left, right);
 }
 
-export async function createAccessToken(email: string, grants: ProductSlug[]): Promise<string> {
+export async function createAccessToken(
+  email: string,
+  grants: ProductSlug[],
+  sessions: string[] = [],
+): Promise<string> {
   const payload: AccessSession = {
     v: 1,
     email,
     grants: [...new Set(grants)],
     exp: Math.floor(Date.now() / 1000) + MAX_AGE_SECONDS,
+    sessions: [...new Set(sessions.filter(Boolean))],
   };
   const body = encode(payload);
   const key = await signingKey();
@@ -107,6 +117,15 @@ export async function grantsForEmail(email: string): Promise<ProductSlug[]> {
     for (const grant of grantsFor(row.product_slug)) grants.add(grant);
   }
   return [...grants];
+}
+
+export async function sessionsForEmail(email: string): Promise<string[]> {
+  if (!email) return [];
+  const rows = await sql<{ stripe_session_id: string }>(
+    "select stripe_session_id from purchases where email = $1 and status = $2",
+    [email, "paid"],
+  );
+  return rows.map((row) => row.stripe_session_id);
 }
 
 export function mergeGrants(current: ProductSlug[], extra: ProductSlug[]): ProductSlug[] {

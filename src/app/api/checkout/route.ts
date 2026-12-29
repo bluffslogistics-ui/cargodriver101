@@ -54,7 +54,7 @@ export async function POST(request: Request) {
       ? `${origin}/post-a-job?session_id={CHECKOUT_SESSION_ID}`
       : `${origin}/thank-you?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: jobListing ? `${origin}/post-a-job` : `${origin}/products/${product!.slug}`,
-    customer_creation: "if_required",
+    customer_creation: "always",
     billing_address_collection: "auto",
     line_items: [
       {

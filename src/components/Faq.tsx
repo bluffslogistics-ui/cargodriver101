@@ -21,7 +21,7 @@ const faqs = [
   },
   {
     q: "How do I open a course after I buy it?",
-    a: "After payment, the thank-you page opens your purchase. You can also return through My courses on the same browser, or restore access with the checkout session from your receipt link.",
+    a: "After payment, the thank-you page opens your course and shows a permanent access link. Bookmark that link. From another device, use Get back into my course and we email the link to the address used at checkout.",
   },
 ];
 

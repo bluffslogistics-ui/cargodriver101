@@ -9,19 +9,19 @@
       "lessons": [
         {
           "slug": "types-of-delivery",
-          "title": "Lesson 1.1 \u2014 Types of cargo van delivery",
+          "title": "Lesson 1.1 — Types of cargo van delivery",
           "file": "types-of-delivery.md",
           "kind": "lesson"
         },
         {
           "slug": "ways-to-work",
-          "title": "Lesson 1.2 \u2014 Ways to work as a driver",
+          "title": "Lesson 1.2 — Ways to work as a driver",
           "file": "ways-to-work.md",
           "kind": "lesson"
         },
         {
           "slug": "quiz-work-arrangements",
-          "title": "Quiz \u2014 Work arrangements",
+          "title": "Quiz — Work arrangements",
           "file": "quiz-work-arrangements.md",
           "kind": "quiz"
         }
@@ -33,25 +33,25 @@
       "lessons": [
         {
           "slug": "van-sizes",
-          "title": "Lesson 2.1 \u2014 Van sizes and capacity",
+          "title": "Lesson 2.1 — Van sizes and capacity",
           "file": "van-sizes.md",
           "kind": "lesson"
         },
         {
           "slug": "buy-lease-rent",
-          "title": "Lesson 2.2 \u2014 Buying, leasing, or renting",
+          "title": "Lesson 2.2 — Buying, leasing, or renting",
           "file": "buy-lease-rent.md",
           "kind": "lesson"
         },
         {
           "slug": "inspect-used-van",
-          "title": "Lesson 2.3 \u2014 Inspecting a used van",
+          "title": "Lesson 2.3 — Inspecting a used van",
           "file": "inspect-used-van.md",
           "kind": "lesson"
         },
         {
           "slug": "quiz-van-limits",
-          "title": "Quiz \u2014 Van size and weight limits",
+          "title": "Quiz — Van size and weight limits",
           "file": "quiz-van-limits.md",
           "kind": "quiz"
         }
@@ -63,25 +63,25 @@
       "lessons": [
         {
           "slug": "sole-prop-or-llc",
-          "title": "Lesson 3.1 \u2014 Sole proprietorship or LLC",
+          "title": "Lesson 3.1 — Sole proprietorship or LLC",
           "file": "sole-prop-or-llc.md",
           "kind": "lesson"
         },
         {
           "slug": "ein-and-documents",
-          "title": "Lesson 3.2 \u2014 Getting an EIN and business documents",
+          "title": "Lesson 3.2 — Getting an EIN and business documents",
           "file": "ein-and-documents.md",
           "kind": "lesson"
         },
         {
           "slug": "separate-money",
-          "title": "Lesson 3.3 \u2014 Separating business and personal money",
+          "title": "Lesson 3.3 — Separating business and personal money",
           "file": "separate-money.md",
           "kind": "lesson"
         },
         {
           "slug": "quiz-setup-order",
-          "title": "Quiz \u2014 Business setup order",
+          "title": "Quiz — Business setup order",
           "file": "quiz-setup-order.md",
           "kind": "quiz"
         }
@@ -93,25 +93,25 @@
       "lessons": [
         {
           "slug": "personal-auto-limits",
-          "title": "Lesson 4.1 \u2014 Why personal auto insurance may not be enough",
+          "title": "Lesson 4.1 — Why personal auto insurance may not be enough",
           "file": "personal-auto-limits.md",
           "kind": "lesson"
         },
         {
           "slug": "minimums-and-requirements",
-          "title": "Lesson 4.2 \u2014 Federal minimums and customer requirements",
+          "title": "Lesson 4.2 — Federal minimums and customer requirements",
           "file": "minimums-and-requirements.md",
           "kind": "lesson"
         },
         {
           "slug": "compare-quotes",
-          "title": "Lesson 4.3 \u2014 Comparing quotes and getting proof of insurance",
+          "title": "Lesson 4.3 — Comparing quotes and getting proof of insurance",
           "file": "compare-quotes.md",
           "kind": "lesson"
         },
         {
           "slug": "quiz-coverage",
-          "title": "Quiz \u2014 Which coverage applies",
+          "title": "Quiz — Which coverage applies",
           "file": "quiz-coverage.md",
           "kind": "quiz"
         }
@@ -123,25 +123,25 @@
       "lessons": [
         {
           "slug": "startup-budget",
-          "title": "Lesson 5.1 \u2014 Building a startup budget",
+          "title": "Lesson 5.1 — Building a startup budget",
           "file": "startup-budget.md",
           "kind": "lesson"
         },
         {
           "slug": "prepare-van",
-          "title": "Lesson 5.2 \u2014 Preparing the van for its first delivery",
+          "title": "Lesson 5.2 — Preparing the van for its first delivery",
           "file": "prepare-van.md",
           "kind": "lesson"
         },
         {
           "slug": "thirty-day-checklist",
-          "title": "Lesson 5.3 \u2014 Your 30-day startup checklist",
+          "title": "Lesson 5.3 — Your 30-day startup checklist",
           "file": "thirty-day-checklist.md",
           "kind": "lesson"
         },
         {
           "slug": "quiz-budget",
-          "title": "Quiz \u2014 Startup budget review",
+          "title": "Quiz — Startup budget review",
           "file": "quiz-budget.md",
           "kind": "quiz"
         }
@@ -150,40 +150,10 @@
   ],
   "downloads": [
     {
-      "id": "van-checklist",
-      "title": "Van comparison and used-van inspection checklist (placeholder)",
-      "file": "van-inspection-checklist-placeholder.txt",
-      "filename": "van-inspection-checklist-placeholder.txt"
-    },
-    {
-      "id": "business-checklist",
-      "title": "Business setup document checklist (placeholder)",
-      "file": "business-setup-checklist-placeholder.txt",
-      "filename": "business-setup-checklist-placeholder.txt"
-    },
-    {
-      "id": "insurance-worksheet",
-      "title": "Insurance quote comparison worksheet (placeholder)",
-      "file": "insurance-quote-worksheet-placeholder.csv",
-      "filename": "insurance-quote-worksheet-placeholder.csv"
-    },
-    {
-      "id": "budget-worksheet",
-      "title": "Startup budget worksheet (placeholder)",
-      "file": "startup-budget-worksheet-placeholder.csv",
-      "filename": "startup-budget-worksheet-placeholder.csv"
-    },
-    {
       "id": "startup-checklist",
-      "title": "30-day startup checklist (placeholder)",
-      "file": "30-day-startup-checklist-placeholder.txt",
-      "filename": "30-day-startup-checklist-placeholder.txt"
-    },
-    {
-      "id": "pretrip",
-      "title": "Pre-trip inspection checklist (placeholder)",
-      "file": "pre-trip-checklist-placeholder.txt",
-      "filename": "pre-trip-checklist-placeholder.txt"
+      "title": "30-day startup checklist (PDF)",
+      "file": "30-day-startup-checklist.pdf",
+      "filename": "30-day-startup-checklist.pdf"
     }
   ],
   "estimatedTime": "About 3 hours"

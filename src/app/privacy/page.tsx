@@ -25,7 +25,10 @@ export default function PrivacyPage() {
         </p>
         <p>
           The site sets a signed access cookie after a verified purchase so you can reopen your
-          courses in the same browser. The cookie does not contain card details.
+          courses in the same browser. The cookie does not contain card details. Each paid checkout
+          also creates a permanent signed access link tied to that Stripe session. If you ask to get
+          back into a course, we check paid Stripe checkout sessions for the email you enter and
+          send the access link to that address. The link is not shown on the recovery page.
         </p>
         <p>
           If a company posts a job, we store the listing details, the contact email, and the checkout

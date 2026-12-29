@@ -1,11 +1,9 @@
 import { NextResponse } from "next/server";
 import { accessCookieName, cookieOptions } from "@/lib/access";
+import { validCheckoutSessionId } from "@/lib/access-links";
 import { fulfillCheckoutSession } from "@/lib/fulfillment";
+import { publicOrigin } from "@/lib/origin";
 import { getStripe } from "@/lib/stripe";
-
-function validSessionId(value: string): boolean {
-  return /^cs_[A-Za-z0-9_]+$/.test(value) && value.length < 200;
-}
 
 export async function POST(request: Request) {
   const stripe = getStripe();
@@ -21,7 +19,7 @@ export async function POST(request: Request) {
     return Response.json({ error: "Missing checkout session." }, { status: 400 });
   }
 
-  if (!validSessionId(sessionId)) {
+  if (!validCheckoutSessionId(sessionId)) {
     return Response.json({ error: "That checkout session is not valid." }, { status: 400 });
   }
 
@@ -33,17 +31,20 @@ export async function POST(request: Request) {
       { status: 400 },
     );
   }
-  if (!result.paid || !result.token || !result.productSlug) {
+  if (!result.paid || !result.token || !result.productSlug || !result.accessPath) {
     return Response.json(
       { error: "Payment is not complete yet.", paid: false },
       { status: 402 },
     );
   }
 
+  const origin = publicOrigin(request);
   const response = NextResponse.json({
     paid: true,
     productSlug: result.productSlug,
     email: result.email,
+    accessPath: result.accessPath,
+    accessUrl: origin ? `${origin}${result.accessPath}` : result.accessPath,
   });
   response.cookies.set(accessCookieName, result.token, cookieOptions());
   return response;

@@ -68,7 +68,6 @@ export async function getLessonMarkdown(courseSlug: string, lessonSlug: string):
 }
 
 export async function getDownload(courseSlug: string, downloadId: string) {
-  "use cache";
   const course = await getCourse(courseSlug);
   const download = course?.downloads.find((item) => item.id === downloadId);
   if (!course || !download || !safeSegment(downloadId)) return null;

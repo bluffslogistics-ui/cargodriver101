@@ -23,17 +23,18 @@ The site is meant for cargodriver101.com later. DNS is handled separately.
 - `/refund`
 - `/thank-you`
 - `/access`
+- `/get-back-into-my-course`
 - `/learn/[course]` student pages, opened after a verified purchase
 
 ## Checkout
 
 Buy buttons stay in a coming-soon state until `STRIPE_SECRET_KEY` is set on the published app. Checkout uses Stripe Checkout with a one-time payment per product. Job listings use the same checkout and cost $10 for 30 days. Job listing fees are not refundable.
 
-After payment, `/thank-you` verifies the Checkout Session. A signed access cookie then opens the purchased course. The Full System also opens the companies list, Quick Start, and Pricing and Profit. Buying a lower-priced product does not create a credit toward a higher-priced product. Webhook fulfillment uses `STRIPE_WEBHOOK_SECRET` at `/api/stripe/webhook`.
+After payment, `/thank-you` verifies the Checkout Session, opens the purchased course, and shows a permanent signed access link tied to that Stripe session. The link does not expire. The Full System also opens the companies list, Quick Start, and Pricing and Profit. Buying a lower-priced product does not create a credit toward a higher-priced product. `/get-back-into-my-course` emails that link after checking paid Stripe checkout sessions for the purchase email. The recovery page never displays the link. Access-link email uses `RESEND_API_KEY`. Webhook fulfillment uses `STRIPE_WEBHOOK_SECRET` at `/api/stripe/webhook`.
 
 ## Course files
 
-Placeholder lessons and downloads live in `content/<course-slug>/`. Each lesson is a markdown file listed in `course.json`. Replace those files when the real course materials are ready. Do not put paid course files in `public/`.
+Lessons, quizzes, and downloads live in `content/<course-slug>/`. Each lesson is a markdown file listed in `course.json`. The Full System reuses the Quick Start modules as modules 1–5 and the Pricing and Profit modules as modules 7–11. Do not put paid course files in `public/`.
 
 ## Job board
 

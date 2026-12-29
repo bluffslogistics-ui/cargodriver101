@@ -9,13 +9,13 @@
       "lessons": [
         {
           "slug": "what-the-list-includes",
-          "title": "Lesson 1.1 \u2014 What the list includes",
+          "title": "Lesson 1.1 — What the list includes",
           "file": "what-the-list-includes.md",
           "kind": "lesson"
         },
         {
           "slug": "how-to-research",
-          "title": "Lesson 1.2 \u2014 How to research a listing",
+          "title": "Lesson 1.2 — How to research a listing",
           "file": "how-to-research.md",
           "kind": "lesson"
         }
@@ -24,10 +24,16 @@
   ],
   "downloads": [
     {
-      "id": "list",
-      "title": "100 companies and load sources list (placeholder)",
-      "file": "companies-list-placeholder.csv",
-      "filename": "companies-list-placeholder.csv"
+      "id": "list-xlsx",
+      "title": "100 cargo van companies and load sources (Excel)",
+      "file": "100-cargo-van-companies-and-load-sources.xlsx",
+      "filename": "100-cargo-van-companies-and-load-sources.xlsx"
+    },
+    {
+      "id": "list-pdf",
+      "title": "100 cargo van companies and load sources (PDF)",
+      "file": "100-cargo-van-companies-and-load-sources.pdf",
+      "filename": "100-cargo-van-companies-and-load-sources.pdf"
     }
   ]
 }

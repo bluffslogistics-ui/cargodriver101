@@ -9,25 +9,25 @@
       "lessons": [
         {
           "slug": "fixed-variable",
-          "title": "Lesson 1.1 \u2014 Fixed and variable costs",
+          "title": "Lesson 1.1 — Fixed and variable costs",
           "file": "fixed-variable.md",
           "kind": "lesson"
         },
         {
           "slug": "calculate-cost",
-          "title": "Lesson 1.2 \u2014 Calculating cost per mile",
+          "title": "Lesson 1.2 — Calculating cost per mile",
           "file": "calculate-cost.md",
           "kind": "lesson"
         },
         {
           "slug": "valuing-time",
-          "title": "Lesson 1.3 \u2014 Valuing your time",
+          "title": "Lesson 1.3 — Valuing your time",
           "file": "valuing-time.md",
           "kind": "lesson"
         },
         {
           "slug": "quiz-cost-per-mile",
-          "title": "Quiz \u2014 Cost per mile",
+          "title": "Quiz — Cost per mile",
           "file": "quiz-cost-per-mile.md",
           "kind": "quiz"
         }
@@ -39,25 +39,25 @@
       "lessons": [
         {
           "slug": "fuel-costs",
-          "title": "Lesson 2.1 \u2014 Measuring fuel costs",
+          "title": "Lesson 2.1 — Measuring fuel costs",
           "file": "fuel-costs.md",
           "kind": "lesson"
         },
         {
           "slug": "deadhead",
-          "title": "Lesson 2.2 \u2014 Counting deadhead miles",
+          "title": "Lesson 2.2 — Counting deadhead miles",
           "file": "deadhead.md",
           "kind": "lesson"
         },
         {
           "slug": "tolls-waiting",
-          "title": "Lesson 2.3 \u2014 Tolls, waiting, and other trip costs",
+          "title": "Lesson 2.3 — Tolls, waiting, and other trip costs",
           "file": "tolls-waiting.md",
           "kind": "lesson"
         },
         {
           "slug": "quiz-offers",
-          "title": "Quiz \u2014 Compare delivery offers",
+          "title": "Quiz — Compare delivery offers",
           "file": "quiz-offers.md",
           "kind": "quiz"
         }
@@ -69,25 +69,25 @@
       "lessons": [
         {
           "slug": "per-mile-quotes",
-          "title": "Lesson 3.1 \u2014 Per-mile quotes",
+          "title": "Lesson 3.1 — Per-mile quotes",
           "file": "per-mile-quotes.md",
           "kind": "lesson"
         },
         {
           "slug": "per-stop-quotes",
-          "title": "Lesson 3.2 \u2014 Per-stop, hourly, and flat quotes",
+          "title": "Lesson 3.2 — Per-stop, hourly, and flat quotes",
           "file": "per-stop-quotes.md",
           "kind": "lesson"
         },
         {
           "slug": "surcharges",
-          "title": "Lesson 3.3 \u2014 Fuel surcharges and extra fees",
+          "title": "Lesson 3.3 — Fuel surcharges and extra fees",
           "file": "surcharges.md",
           "kind": "lesson"
         },
         {
           "slug": "quiz-quotes",
-          "title": "Quiz \u2014 Write two quotes",
+          "title": "Quiz — Write two quotes",
           "file": "quiz-quotes.md",
           "kind": "quiz"
         }
@@ -99,25 +99,25 @@
       "lessons": [
         {
           "slug": "tracker-setup",
-          "title": "Lesson 4.1 \u2014 Setting up the expense tracker",
+          "title": "Lesson 4.1 — Setting up the expense tracker",
           "file": "tracker-setup.md",
           "kind": "lesson"
         },
         {
           "slug": "income-payments",
-          "title": "Lesson 4.2 \u2014 Tracking income and payments",
+          "title": "Lesson 4.2 — Tracking income and payments",
           "file": "income-payments.md",
           "kind": "lesson"
         },
         {
           "slug": "monthly-pl",
-          "title": "Lesson 4.3 \u2014 Reading a monthly profit and loss statement",
+          "title": "Lesson 4.3 — Reading a monthly profit and loss statement",
           "file": "monthly-pl.md",
           "kind": "lesson"
         },
         {
           "slug": "quiz-pl",
-          "title": "Quiz \u2014 Monthly profit and loss",
+          "title": "Quiz — Monthly profit and loss",
           "file": "quiz-pl.md",
           "kind": "quiz"
         }
@@ -129,25 +129,25 @@
       "lessons": [
         {
           "slug": "contractor-taxes",
-          "title": "Lesson 5.1 \u2014 How independent contractor income is taxed",
+          "title": "Lesson 5.1 — How independent contractor income is taxed",
           "file": "contractor-taxes.md",
           "kind": "lesson"
         },
         {
           "slug": "mileage-or-actual",
-          "title": "Lesson 5.2 \u2014 Standard mileage or actual expenses",
+          "title": "Lesson 5.2 — Standard mileage or actual expenses",
           "file": "mileage-or-actual.md",
           "kind": "lesson"
         },
         {
           "slug": "estimated-taxes",
-          "title": "Lesson 5.3 \u2014 Estimated taxes and year-end preparation",
+          "title": "Lesson 5.3 — Estimated taxes and year-end preparation",
           "file": "estimated-taxes.md",
           "kind": "lesson"
         },
         {
           "slug": "quiz-taxes",
-          "title": "Quiz \u2014 Records and tax dates",
+          "title": "Quiz — Records and tax dates",
           "file": "quiz-taxes.md",
           "kind": "quiz"
         }
@@ -157,39 +157,15 @@
   "downloads": [
     {
       "id": "expense-tracker",
-      "title": "Expense and mileage tracker spreadsheet (placeholder)",
-      "file": "expense-mileage-tracker-placeholder.csv",
-      "filename": "expense-mileage-tracker-placeholder.csv"
+      "title": "Expense and mileage tracker spreadsheet (Excel)",
+      "file": "expense-and-mileage-tracker.xlsx",
+      "filename": "expense-and-mileage-tracker.xlsx"
     },
     {
       "id": "cost-calculator",
-      "title": "Cost per mile calculator (placeholder)",
-      "file": "cost-per-mile-calculator-placeholder.csv",
-      "filename": "cost-per-mile-calculator-placeholder.csv"
-    },
-    {
-      "id": "trip-calculator",
-      "title": "Trip profit and deadhead calculator (placeholder)",
-      "file": "trip-profit-calculator-placeholder.csv",
-      "filename": "trip-profit-calculator-placeholder.csv"
-    },
-    {
-      "id": "quote-worksheet",
-      "title": "Quote and rate sheet worksheet (placeholder)",
-      "file": "quote-rate-sheet-placeholder.csv",
-      "filename": "quote-rate-sheet-placeholder.csv"
-    },
-    {
-      "id": "pl-checklist",
-      "title": "Monthly profit and loss review checklist (placeholder)",
-      "file": "monthly-pl-checklist-placeholder.txt",
-      "filename": "monthly-pl-checklist-placeholder.txt"
-    },
-    {
-      "id": "year-end",
-      "title": "Year-end tax document checklist (placeholder)",
-      "file": "year-end-tax-checklist-placeholder.txt",
-      "filename": "year-end-tax-checklist-placeholder.txt"
+      "title": "Cost per mile and quote calculator (Excel)",
+      "file": "cost-per-mile-and-quote-calculator.xlsx",
+      "filename": "cost-per-mile-and-quote-calculator.xlsx"
     }
   ],
   "estimatedTime": "About 4 hours"

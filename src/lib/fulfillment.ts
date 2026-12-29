@@ -1,7 +1,8 @@
 import type Stripe from "stripe";
 import { sql } from "./db";
 import { getProduct, grantsFor, type ProductSlug } from "./products";
-import { createAccessToken, grantsForEmail, mergeGrants } from "./access";
+import { createAccessToken, grantsForEmail, mergeGrants, sessionsForEmail } from "./access";
+import { accessPathForSession } from "./access-links";
 import { jobListingPriceCents, recordJobPayment } from "./jobs";
 
 export type FulfillmentResult = {
@@ -9,6 +10,7 @@ export type FulfillmentResult = {
   productSlug: ProductSlug | null;
   email: string;
   token: string | null;
+  accessPath: string | null;
   jobListing: boolean;
 };
 
@@ -24,14 +26,21 @@ export async function fulfillCheckoutSession(session: Stripe.Checkout.Session): 
     if (paid) {
       await recordJobPayment(session.id, email, session.amount_total ?? jobListingPriceCents);
     }
-    return { paid, productSlug: null, email, token: null, jobListing: true };
+    return { paid, productSlug: null, email, token: null, accessPath: null, jobListing: true };
   }
 
   const productSlug = session.metadata?.product_slug ?? "";
   const product = getProduct(productSlug);
 
   if (!product || !paid) {
-    return { paid: false, productSlug: product?.slug ?? null, email, token: null, jobListing: false };
+    return {
+      paid: false,
+      productSlug: product?.slug ?? null,
+      email,
+      token: null,
+      accessPath: null,
+      jobListing: false,
+    };
   }
 
   await sql(
@@ -51,6 +60,8 @@ export async function fulfillCheckoutSession(session: Stripe.Checkout.Session): 
   );
 
   const grants = mergeGrants(await grantsForEmail(email), grantsFor(product.slug));
-  const token = await createAccessToken(email, grants);
-  return { paid: true, productSlug: product.slug, email, token, jobListing: false };
+  const sessions = [...new Set([...(await sessionsForEmail(email)), session.id])];
+  const token = await createAccessToken(email, grants, sessions);
+  const accessPath = await accessPathForSession(session.id);
+  return { paid: true, productSlug: product.slug, email, token, accessPath, jobListing: false };
 }

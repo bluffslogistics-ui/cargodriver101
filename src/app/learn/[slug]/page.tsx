@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { PermanentAccessLinks } from "@/components/PermanentAccessLinks";
 import { getAccessSession, sessionHasAccess } from "@/lib/access";
 import { getCourse } from "@/lib/content";
 import { getProduct, type ProductSlug } from "@/lib/products";
@@ -23,14 +24,14 @@ async function LearnBody({ params }: { params: Promise<{ slug: string }> }) {
       <div className="mx-auto max-w-3xl px-4 py-12">
         <h1 className="text-4xl font-semibold text-navy">This course is locked</h1>
         <p className="mt-4 text-muted">
-          Buy {product.name}, or restore access from My courses if you already paid.
+          Buy {product.name}, or use Get back into my course if you already paid.
         </p>
         <div className="mt-6 flex gap-4">
           <Link href={`/products/${product.slug}`} className="font-semibold text-navy">
             View course
           </Link>
-          <Link href="/access" className="font-semibold text-navy">
-            My courses
+          <Link href="/get-back-into-my-course" className="font-semibold text-navy">
+            Get back into my course
           </Link>
         </div>
       </div>
@@ -46,8 +47,9 @@ async function LearnBody({ params }: { params: Promise<{ slug: string }> }) {
         <p className="mt-2 text-sm font-semibold text-navy">Estimated completion time: {course.estimatedTime}</p>
       ) : null}
       <p className="mt-3 text-sm text-muted">
-        Each lesson file is a placeholder. Full lesson text will replace these files later.
+        This course is self-paced. Start and finish at your own pace.
       </p>
+      <PermanentAccessLinks sessionIds={session?.sessions ?? []} />
       <div className="mt-8 space-y-4">
         {course.modules.map((courseModule, index) => (
           <section key={courseModule.slug} className="rounded-2xl border border-line bg-white p-4">

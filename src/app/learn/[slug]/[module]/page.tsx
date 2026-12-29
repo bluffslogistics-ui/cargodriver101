@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { getAccessSession, sessionHasAccess } from "@/lib/access";
 import { courseLessons, findLesson, getCourse, getLessonMarkdown } from "@/lib/content";
 import { getProduct, type ProductSlug } from "@/lib/products";
@@ -37,6 +38,7 @@ async function LessonBody({
   const markdown = await getLessonMarkdown(slug, module);
   const current = findLesson(course, module);
   if (!markdown || !current) notFound();
+  const body = markdown.replace(/^# .*\n+/, "");
 
   const lessons = courseLessons(course);
   const index = lessons.findIndex((lesson) => lesson.slug === module);
@@ -52,7 +54,7 @@ async function LessonBody({
       </p>
       <h1 className="mt-2 text-4xl font-semibold text-navy">{current.title}</h1>
       <div className="prose-course mt-6">
-        <ReactMarkdown>{markdown}</ReactMarkdown>
+        <ReactMarkdown remarkPlugins={[remarkGfm]}>{body}</ReactMarkdown>
       </div>
       <div className="mt-8 flex flex-wrap gap-4">
         {next ? (

@@ -23,6 +23,7 @@ export function Footer() {
             <Link href="/about">About</Link>
             <Link href="/contact">Contact</Link>
             <Link href="/access">My courses</Link>
+            <Link href="/get-back-into-my-course">Get back into my course</Link>
           </div>
         </div>
         <div className="text-sm">

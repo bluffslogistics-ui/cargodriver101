@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { PermanentAccessLinks } from "@/components/PermanentAccessLinks";
 import { RestoreAccess } from "@/components/RestoreAccess";
 import { getAccessSession } from "@/lib/access";
 import { getProduct } from "@/lib/products";
@@ -22,8 +23,8 @@ async function AccessBody() {
       <p className="text-sm font-semibold uppercase tracking-[0.16em] text-orange">My courses</p>
       <h1 className="mt-2 text-5xl font-semibold text-navy">Open your purchases</h1>
       <p className="mt-4 text-lg leading-8 text-muted">
-        Access is checked with a signed cookie after a verified checkout session. Course files stay
-        closed until that check passes.
+        Access opens after a verified Stripe payment. Bookmark the permanent access link, or use Get
+        back into my course from any device.
       </p>
       {owned.length > 0 ? (
         <ul className="mt-8 space-y-3">
@@ -39,6 +40,12 @@ async function AccessBody() {
       ) : (
         <p className="mt-6 text-muted">No purchase is open in this browser yet.</p>
       )}
+      <PermanentAccessLinks sessionIds={session?.sessions ?? []} />
+      <p className="mt-6">
+        <Link href="/get-back-into-my-course" className="font-semibold text-navy">
+          Get back into my course
+        </Link>
+      </p>
       <RestoreAccess />
     </div>
   );

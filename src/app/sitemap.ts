@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/jobs",
     "/post-a-job",
     "/access",
+    "/get-back-into-my-course",
     ...products.map((product) => `/products/${product.slug}`),
   ];
   return paths.map((path) => ({
